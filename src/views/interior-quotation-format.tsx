@@ -79,6 +79,21 @@ export default function QuotationFormatPage() {
             your measured quantities and current local prices.
           </p>
 
+          <section aria-labelledby="branded-templates-title" className="frame-hard-sm p-6 sm:p-8 mb-10">
+            <h2 id="branded-templates-title" className="font-display text-2xl md:text-3xl font-bold mb-4">
+              Custom branded quotation templates
+            </h2>
+            <p className="text-muted-foreground leading-relaxed">
+              Create a consistent client proposal with your business identity, custom colours,
+              theme and preferred quotation layout. Include room-wise pricing, material and hardware
+              specifications, exclusions and payment terms, then export the reviewed quotation as a
+              professional PDF.
+            </p>
+            <Link href="/interior-quotation" className="inline-block mt-5 text-primary font-medium underline underline-offset-4">
+              Explore branded quotations
+            </Link>
+          </section>
+
           <p className="mb-6 max-w-3xl text-sm leading-relaxed text-muted-foreground">
             Need to build your own scope before filling in the sample? Follow our{' '}
             <Link href="/articles/interior-quotation-format" className="font-semibold text-foreground underline underline-offset-4">

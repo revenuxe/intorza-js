@@ -9,7 +9,7 @@ export const quotationManagementLanding: FeatureLanding = {
   h1: "Interior Quotation Management Software",
   highlight: "Quotation Management",
   subtitle:
-    "Keep your interior proposals organized after the first draft. Review client and project details, edit quotations, export PDFs and record whether each proposal is pending, accepted or rejected.",
+    "Keep your interior proposals organized after the first draft. Review client and project details, compare quotation revisions, edit quotations, export PDFs and record whether each proposal is pending, accepted or rejected.",
   image: "/my-quotation-preview.webp",
   imageAlt:
     "Intorza quotation detail showing client information, pending status, edit, PDF, accept and reject controls",
@@ -24,6 +24,10 @@ export const quotationManagementLanding: FeatureLanding = {
   ],
   featureTitle: "Keep each quotation recognizable, reviewable and current",
   features: [
+    {
+      title: "Quotation revision comparison",
+      text: "Compare quotation revisions to review changes in work items, material and hardware specifications, quantities, rates and totals. Check the price impact of a requested change and confirm which version the client accepts before project handover.",
+    },
     {
       title: "Proposal context",
       text: "Review the quotation reference alongside the client and project information. Check that you have the correct property and scope before editing or discussing the proposal.",

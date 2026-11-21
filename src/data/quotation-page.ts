@@ -1,8 +1,16 @@
 import { PRO_MONTHLY_PRICE } from "@/lib/site";
 export const quotationFaqs = [
   {
+    q: "Can I reuse material and hardware rates across quotations?",
+    a: "Yes. Reusable material and hardware rate libraries let you use saved specifications, units and rates across proposals. Check supplier prices and adjust rates for the project before finalizing the quotation.",
+  },
+  {
+    q: "Can I compare quotation revisions?",
+    a: "Yes. Quotation revision comparison helps you review changes to scope, specifications, quantities, rates and totals between versions. Confirm the accepted version with the client before moving into execution.",
+  },
+  {
     q: "Can I create room-wise BOQs with material and labour costing?",
-    a: "Organize your bill of quantities by room, with work descriptions, material specifications, quantities, units and material and labour rates. Use starter rate library items as a starting point and review rates for the project before preparing the quotation.",
+    a: "Generate your bill of quantities automatically by room from the project scope, with work descriptions, material specifications, quantities, units and material and labour rates. Use reusable material and hardware rate libraries as a starting point and review rates for the project before preparing the quotation.",
   },
   {
     q: "Can I customize quotation layouts, colours and themes?",

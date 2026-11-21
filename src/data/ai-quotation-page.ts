@@ -1,6 +1,10 @@
 import { PRO_MONTHLY_PRICE } from "@/lib/site";
 export const aiQuotationFaqs = [
   {
+    q: "Can AI generate a quotation from my floor plan?",
+    a: "Yes. Upload a clear floor plan to generate an editable interior quotation draft with room-wise work items. Review the rooms, dimensions, quantities, material and hardware assumptions, and rates against the actual site before preparing the final proposal.",
+  },
+  {
     q: "What is an AI interior design quotation tool?",
     a: "It helps turn a project brief or floor plan into an interior quotation draft. Intorza Studio offers a floor plan analysis route and an AI quotation builder that starts with project details. Review the draft before presenting it to a client.",
   },

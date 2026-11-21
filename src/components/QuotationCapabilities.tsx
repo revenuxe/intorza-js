@@ -9,16 +9,20 @@ export const quotationCapabilityGroups = [
       "Build a room-wise bill of quantities (BOQ), then turn the measured scope into a quotation your client can understand.",
     features: [
       [
-        "Room-wise BOQ and quotations",
-        "Separate kitchens, bedrooms, living areas and other spaces with itemized work and room-wise pricing.",
+        "Automatic room-wise BOQ generation",
+        "Generate a room-wise BOQ from the project scope with itemized work, quantities and room totals. Review each room before preparing the client quotation.",
       ],
       [
         "Material and labour costing",
         "Show material specifications, quantities, unit rates and labour costs behind the proposed price.",
       ],
       [
-        "Starter rate library",
-        "Start with reusable work items and rates, then adjust them for your suppliers, location and project specifications.",
+        "Reusable material and hardware rate libraries",
+        "Reuse saved material and hardware specifications, units and rates across quotations. Adjust library rates for your suppliers, location and project specifications.",
+      ],
+      [
+        "AI quotation generation from floor plans",
+        "Upload a clear floor plan in the AI quotation builder to generate an editable draft. Verify room coverage, dimensions, quantities and rates before sharing.",
       ],
       [
         "BOQ to quotation",
@@ -35,8 +39,8 @@ export const quotationCapabilityGroups = [
       "Present your work in a beautiful branded quotation with a consistent identity from the first proposal to the final document.",
     features: [
       [
-        "Multiple quotation layouts",
-        "Choose a quotation layout that suits the project and the level of detail your client needs.",
+        "Custom branded quotation templates",
+        "Choose a template with your business identity, colours and preferred layout. Include project-specific pricing and terms in a consistent client proposal.",
       ],
       [
         "Custom colours and themes",
@@ -56,6 +60,10 @@ export const quotationCapabilityGroups = [
     description:
       "Keep the client conversation connected to the agreed scope, quotation status and next payment.",
     features: [
+      [
+        "Quotation revision comparison",
+        "Compare versions to review changes in scope, specifications, quantities, rates and totals before confirming the version your client accepts.",
+      ],
       [
         "WhatsApp sharing and client approval",
         "Share the quotation PDF through WhatsApp and keep the client's approval status recorded against the proposal.",
