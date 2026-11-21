@@ -17,6 +17,7 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join("; ");
 const nextConfig: NextConfig = {
+  experimental: { agentUpgrade: "security" },
   poweredByHeader: false,
   async redirects() {
     return [
