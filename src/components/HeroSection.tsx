@@ -7,6 +7,7 @@ interface Props {
   subtitle?: string;
   video?: { src: string; poster: string; width: number; height: number };
   primaryLabel?: string;
+  planNote?: string;
   image?: { src: string; alt: string; width: number; height: number };
   secondaryLink?: { href: string; label: string };
   highlights?: Array<{ value: string; label: string; lines?: [string, string] }>;
@@ -19,6 +20,7 @@ const HeroSection = ({
   subtitle,
   video,
   primaryLabel = "Create Quotation",
+  planNote,
   image,
   secondaryLink,
   compactHighlights = false,
@@ -93,6 +95,11 @@ const HeroSection = ({
               </a>
             </div>
 
+            {planNote && (
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+                {planNote}
+              </p>
+            )}
             <ul
               aria-label="Getting started benefits"
               className="mt-10 grid grid-cols-3 gap-2 border-t-2 border-foreground pt-6"

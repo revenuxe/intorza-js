@@ -7,6 +7,7 @@ import FeaturesSection from "@/components/FeaturesSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import QuotationCapabilities from "@/components/QuotationCapabilities";
 import { aiQuotationFaqs, aiSteps } from "@/data/ai-quotation-page";
 
 export default function AIQuotationBuilder() {
@@ -190,6 +191,7 @@ export default function AIQuotationBuilder() {
             </p>
           </div>
         </section>
+        <QuotationCapabilities />
         <FeaturesSection
           quotation
           title="Keep your reviewed AI quotation connected to the whole project"

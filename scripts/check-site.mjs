@@ -37,6 +37,7 @@ const pages = [
   "/interior-team-management",
   "/interior-quotation",
   "/ai-quotation-builder",
+  "/best-interior-quotation-software",
   "/interior-quotation-format",
   "/interior-cost-calculator",
   "/privacy",

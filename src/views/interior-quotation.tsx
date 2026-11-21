@@ -8,6 +8,7 @@ import HowItWorksSection from "@/components/HowItWorksSection";
 import FAQSection from "@/components/FAQSection";
 import CTASection from "@/components/CTASection";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import QuotationCapabilities from "@/components/QuotationCapabilities";
 import { quotationFaqs } from "@/data/quotation-page";
 
 const checklist = [
@@ -41,7 +42,7 @@ export default function InteriorQuotation() {
               Contractors
             </>
           }
-          subtitle="Create itemized interior quotations with clear work descriptions, quantities, rates and taxes. Export a professional PDF, track client decisions, and connect accepted quotations to projects and invoices in Intorza."
+          subtitle="Create room-wise BOQs and quotations with material and labour costing, GST calculations and branded PDF proposals. Share through WhatsApp, track client approvals, and connect your quotations to invoices, payments, projects and team management."
 
           image={{
             src: "/quotation-preview.webp",
@@ -108,6 +109,9 @@ export default function InteriorQuotation() {
               aria-label="Quotation page sections"
               className="flex flex-wrap gap-5 mt-10 text-sm font-medium"
             >
+              <Link href="/best-interior-quotation-software" className="underline underline-offset-4">
+                Choose your interior quotation platform
+              </Link>
               <a href="#features" className="underline underline-offset-4">
                 Explore quotation features
               </a>
@@ -120,6 +124,7 @@ export default function InteriorQuotation() {
             </nav>
           </div>
         </section>
+        <QuotationCapabilities />
         <FeaturesSection quotation />
         <HowItWorksSection quotation />
         <section className="section-padding bg-muted/30">

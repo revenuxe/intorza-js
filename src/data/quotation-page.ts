@@ -1,6 +1,22 @@
 import { PRO_MONTHLY_PRICE } from "@/lib/site";
 export const quotationFaqs = [
   {
+    q: "Can I create room-wise BOQs with material and labour costing?",
+    a: "Organize your bill of quantities by room, with work descriptions, material specifications, quantities, units and material and labour rates. Use starter rate library items as a starting point and review rates for the project before preparing the quotation.",
+  },
+  {
+    q: "Can I customize quotation layouts, colours and themes?",
+    a: "Use multiple quotation layouts, custom colours and themes to prepare branded quotations and professional PDF proposals. Include your business details, project scope, pricing and payment terms in the client document.",
+  },
+  {
+    q: "Can I share a quotation on WhatsApp and track client approval?",
+    a: "Share the exported quotation PDF with your client through WhatsApp. Keep the client's decision recorded against the quotation and confirm the accepted scope before moving into project execution and invoicing.",
+  },
+  {
+    q: "Does the quotation workflow include GST, receipts and payment tracking?",
+    a: "Review applicable GST calculations alongside the quoted work, then keep invoices, payment receipts, partial payments and outstanding amounts connected to the project. Your team should confirm the applicable tax treatment before issuing a document.",
+  },
+  {
     q: "What is an interior quotation tool?",
     a: "An interior quotation tool helps designers and contractors prepare an itemized price proposal for a project. It brings client details, room-wise work items, material specifications, quantities, rates and totals into one document that can be shared for review.",
   },

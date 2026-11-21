@@ -25,6 +25,7 @@ const Footer = () => {
   ];
 
   const product = [
+    { label: "Free Interior Quotation Tool", href: "/best-interior-quotation-software" },
     { label: "Features", href: "/#features" },
     { label: "How It Works", href: "/#how-it-works" },
     { label: "AI Quotation Builder", href: "/ai-quotation-builder" },
@@ -46,7 +47,10 @@ const Footer = () => {
     { label: "3D Interior Rendering", href: "/services/3d-interior-rendering" },
     { label: "2D Interior & Working Drawings", href: "/services/2d-interior-working-drawings" },
     { label: "BOQ & Cost Estimation", href: "/services/interior-boq-cost-estimation" },
-    { label: "3D Walkthrough & 360° Visualization", href: "/services/3d-walkthrough-360-visualization" },
+    {
+      label: "3D Walkthrough & 360° Visualization",
+      href: "/services/3d-walkthrough-360-visualization",
+    },
   ];
   const company = [
     { label: "About Us", to: "/about" as const },
@@ -128,7 +132,10 @@ const Footer = () => {
             </address>
           </div>
 
-          <nav aria-label="Footer links" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-8">
+          <nav
+            aria-label="Footer links"
+            className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 sm:gap-x-8"
+          >
             <div className={linkColumnClass}>
               <h2 className={headingClass}>Product</h2>
               <ul className="space-y-2.5">

@@ -27,6 +27,7 @@ const paths = [
   "/interior-team-management",
   "/interior-quotation",
   "/ai-quotation-builder",
+  "/best-interior-quotation-software",
   "/about",
   "/demo-videos",
   "/contact",
