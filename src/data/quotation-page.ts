@@ -1,6 +1,22 @@
 import { PRO_MONTHLY_PRICE } from "@/lib/site";
 export const quotationFaqs = [
   {
+    q: "Can I include GST and discounts in an interior quotation?",
+    a: "Yes. Configure GST, set the applicable rate and include quotation discounts. Review the subtotal, discount, tax amount and final total in the preview before exporting. Include your business GSTIN where needed and confirm the correct tax treatment for the work with your accountant.",
+  },
+  {
+    q: "Can I add my UPI ID, payment QR image and bank details to the quotation?",
+    a: "Yes. Intorza supports saved UPI IDs, payment QR images and bank detail templates. Choose the payment fields to display in your quotation, then preview the document to check the recipient details before sharing the PDF with your client.",
+  },
+  {
+    q: "Can I show an advance and milestone payments in the quotation?",
+    a: "Yes. Set up payment stages for your proposal, such as booking, before installation and handover. Reuse a saved payment-stage template and adjust it to the project agreement. Review the stages and percentages before sending the quotation.",
+  },
+  {
+    q: "Does adding a UPI QR image automatically record the client's payment?",
+    a: "Displaying payment instructions and recording a payment are separate steps. Verify receipt of funds, then add the payment against the correct invoice in Intorza. The invoice workflow tracks recorded partial payments, receipts and remaining balances.",
+  },
+  {
     q: "Can I reuse material and hardware rates across quotations?",
     a: "Yes. Reusable material and hardware rate libraries let you use saved specifications, units and rates across proposals. Check supplier prices and adjust rates for the project before finalizing the quotation.",
   },
@@ -62,10 +78,10 @@ export const quotationShowcases = [
     description:
       "Put client details, work descriptions, quantities and rates into a structured proposal. Make it clear what you are quoting for each room, rather than sending a single unexplained project total.",
     points: [
-      "Detailed work descriptions",
-      "Quantities and unit rates",
-      "Calculated totals and taxes",
-      "Professional PDF export",
+      "Room-wise work and specifications",
+      "Quantities and reusable unit rates",
+      "GST, discounts and payment stages",
+      "Branded PDF with payment details",
     ],
     ctaText: "Build an Interior Quotation",
     colorClass: "bg-intorza-green/20",
@@ -122,7 +138,7 @@ export const quotationShowcases = [
     tag: "Quotation to Invoice",
     title: "Move from an accepted quotation to invoicing",
     description:
-      "Keep the next stage of the project connected to the proposal the client accepted. Generate invoices and track payments without losing sight of the original quotation.",
+      "Carry the accepted project scope into invoicing. Record verified payments, issue receipts and review the remaining balance as your client pays in stages.",
     points: [
       "Accepted quotation workflow",
       "Invoice generation",

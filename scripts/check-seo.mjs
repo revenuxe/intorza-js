@@ -410,7 +410,10 @@ try {
         );
     }
   const quotation = pages.find((page) => page.path === "/interior-quotation");
-  assert.equal(quotation.h1, "Best Interior Quotation Tool for Designers & Contractors");
+  assert.equal(quotation.h1, "Best Interior Quotation Tool for Interior Designers");
+  assert.ok(quotation.ids.includes("gst-and-payments"), "Quotation includes GST and payment section");
+  for (const feature of ["UPI ID and payment QR image", "Quotation discounts", "Custom payment stages"])
+    assert.ok(quotation.html.includes(feature), `Quotation includes ${feature}`);
   assert.ok(quotation.html.includes("₹499"), "Visible INR Pro price");
   assert.ok(
     quotation.links.includes("/interior-quotation-format") &&

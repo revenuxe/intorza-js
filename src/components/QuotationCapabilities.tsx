@@ -70,7 +70,15 @@ export const quotationCapabilityGroups = [
       ],
       [
         "GST calculations and invoices",
-        "Review applicable GST in the quotation and carry the agreed project details into your invoice workflow.",
+        "Configure GST and quotation discounts, review the tax amount and final total, then carry the agreed project details into your invoice workflow.",
+      ],
+      [
+        "UPI, QR and bank details",
+        "Show your saved UPI ID, payment QR image and bank details in the quotation. Control which payment fields appear in the client document.",
+      ],
+      [
+        "Payment stages and reusable terms",
+        "Include a project-specific payment schedule and reuse saved payment-stage and terms templates for the next proposal.",
       ],
       [
         "Invoices and receipts",

@@ -1,7 +1,7 @@
 import legacyRedirects from "../src/data/legacy-redirects.json" with { type: "json" };
 import { articlePath, quotationArticles } from "../src/data/quotation-articles.ts";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { setTimeout as delay } from "node:timers/promises";
@@ -45,6 +45,7 @@ const pages = [
   "/cookies",
   "/refund",
 ];
+const linkedPageChecks = new Map();
 try {
   let ready = false;
   for (let attempt = 0; attempt < 100; attempt++) {
@@ -82,12 +83,20 @@ try {
         JSON.parse(match[1]);
       for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
         const href = match[1];
-        if (href.startsWith("/"))
-          assert.ok(
-            pages.includes(href.split(/[?#]/)[0] || "/") ||
-              existsSync(new URL(`../public${href.split(/[?#]/)[0]}`, import.meta.url)),
-            `${path}: broken internal link ${href}`,
-          );
+        if (href.startsWith("/")) {
+          const destination = href.split(/[?#]/)[0] || "/";
+          if (!pages.includes(destination) && !existsSync(new URL(`../public${destination}`, import.meta.url))) {
+            // Service pages are outside this audit's primary route list. Check
+            // their actual response instead of treating an omitted route as broken.
+            if (!linkedPageChecks.has(destination))
+              linkedPageChecks.set(destination, fetch(origin + destination, { redirect: "manual" }).then((linkedResponse) => {
+                const status = linkedResponse.status;
+                linkedResponse.body?.cancel();
+                return status;
+              }));
+            assert.equal(await linkedPageChecks.get(destination), 200, `${path}: broken internal link ${href}`);
+          }
+        }
       }
       assert.equal(response.headers.get("x-content-type-options"), "nosniff");
       const start = html.indexOf("<!--email_off-->");
@@ -171,9 +180,11 @@ try {
   }
   const sitemap = await (await fetch(origin + "/sitemap.xml")).text();
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  const servicePaths = Object.keys(JSON.parse(readFileSync(".next/prerender-manifest.json", "utf8")).routes)
+    .filter((path) => path.startsWith("/services/"));
   assert.deepEqual(
     urls.sort(),
-    pages.map((path) => `https://www.intorza.com${path === "/" ? "" : path}`).sort(),
+    [...new Set([...pages, ...servicePaths])].map((path) => `https://www.intorza.com${path === "/" ? "" : path}`).sort(),
   );
   const robots = await (await fetch(origin + "/robots.txt")).text();
   assert.match(robots, /Sitemap: https:\/\/www.intorza.com\/sitemap.xml/);
