@@ -11,6 +11,7 @@ import CTASection from "@/components/CTASection";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import QuotationCapabilities from "@/components/QuotationCapabilities";
 import QuotationPayments from "@/components/QuotationPayments";
+import QuotationComparison from "@/components/QuotationComparison";
 import { quotationFaqs } from "@/data/quotation-page";
 
 const checklist = [
@@ -146,6 +147,9 @@ export default function InteriorQuotation() {
               <a href="#gst-and-payments" className="underline underline-offset-4">
                 GST, UPI and payment stages
               </a>
+              <a href="#compare-quotation-tools" className="underline underline-offset-4">
+                Compare Intorza with alternatives
+              </a>
               <a href="#how-it-works" className="underline underline-offset-4">
                 See the workflow
               </a>
@@ -156,6 +160,7 @@ export default function InteriorQuotation() {
           </div>
         </section>
         <QuotationPayments />
+        <QuotationComparison />
         <QuotationCapabilities />
         <FeaturesSection quotation />
         <HowItWorksSection quotation />

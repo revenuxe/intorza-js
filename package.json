@@ -17,6 +17,7 @@
     "check:rls": "supabase db query --linked --file scripts/check-admin-rls.sql",
     "check:seo": "node scripts/check-seo.mjs",
     "check:responsive": "node scripts/check-responsive.mjs",
+    "check:quotation-comparison": "node scripts/check-quotation-comparison.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
     "check:security": "node scripts/check-security.mjs",
     "check:live": "node scripts/check-live.mjs",
