@@ -71,7 +71,7 @@ export default function Page() {
             <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-end mt-10">
               <div>
                 <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight max-w-4xl">
-                  Interior Design <span className="text-primary">CRM & Quotation</span> Software
+                  {crmArticle.h1}
                 </h1>
                 <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mt-7 max-w-2xl">
                   A practical guide to keeping client conversations, interior proposals and project
@@ -121,7 +121,7 @@ export default function Page() {
                 </a>
               </aside>
             </div>
-            <figure className="mt-12 border-2 border-foreground bg-muted/30 p-3 md:p-6">
+            <figure className="mt-12 border border-border bg-muted/30 p-3 md:p-6">
               <Image
                 src="/dashboard-preview.webp"
                 alt="Intorza dashboard with quotation counts, converted projects, client records and recorded payment summaries"
@@ -152,7 +152,7 @@ export default function Page() {
                           href={"#" + section.id}
                           className="text-muted-foreground hover:text-primary underline underline-offset-4"
                         >
-                          <span className="font-mono text-primary mr-2">
+                          <span className="font-sans text-primary mr-2">
                             {String(index + 1).padStart(2, "0")}
                           </span>
                           {section.title}
@@ -171,7 +171,7 @@ export default function Page() {
                 </nav>
               </aside>
               <div className="max-w-3xl min-w-0">
-                <div className="border-2 border-foreground bg-background p-6 md:p-8 mb-12">
+                <div className="border border-border bg-background p-6 md:p-8 mb-12">
                   <h2 className="font-display text-2xl font-bold mb-4">The short answer</h2>
                   <p className="text-lg leading-relaxed text-muted-foreground">
                     Choose interior CRM and quotation software by following one project all the way
@@ -198,7 +198,7 @@ export default function Page() {
                       <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                     </Link>
                     {index === 3 && (
-                      <aside className="mt-10 p-6 md:p-8 border-2 border-foreground bg-secondary text-secondary-foreground">
+                      <aside className="mt-10 p-6 md:p-8 border border-border bg-secondary text-secondary-foreground">
                         <h3 className="font-display text-2xl font-semibold mb-4">
                           Start with a clearer quotation
                         </h3>

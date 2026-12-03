@@ -2,7 +2,7 @@
 export const SITE_URL = "https://www.intorza.com";
 export const SITE_NAME = "Intorza";
 export const SITE_DESCRIPTION =
-  "Interior design project management software for designers and contractors. Create quotations, generate invoices and manage clients, projects and team collaboration.";
+  "Interior design CRM and quotation software for designers and contractors. Manage clients, room-wise BOQs, branded proposals, projects and invoices in one workspace.";
 export const SITE_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 export const SITE_LOGO = `${SITE_URL}/intorza-logo.webp`;
 export const SITE_EMAIL = "intorza.com@gmail.com";
@@ -10,10 +10,10 @@ export const SITE_PHONE = "+91 9886579923";
 export const SITE_PHONE_E164 = "+919886579923";
 export const SITE_ADDRESS = {
   streetAddress:
-    "Shop No 1, 1st Floor, 10/1, 10th Cross, LR Bande C L Ramaiah Layout, RT Nagar Post",
+    "575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara",
   addressLocality: "Bengaluru",
   addressRegion: "Karnataka",
-  postalCode: "560032",
+  postalCode: "560043",
   addressCountry: "IN",
 };
 export const SITE_ADDRESS_TEXT = `${SITE_ADDRESS.streetAddress}, ${SITE_ADDRESS.addressLocality}, ${SITE_ADDRESS.addressRegion} ${SITE_ADDRESS.postalCode}`;

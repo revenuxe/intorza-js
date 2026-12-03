@@ -3,7 +3,7 @@ import { SITE_ADDRESS_TEXT, SITE_PHONE, SITE_PHONE_E164 } from "@/lib/site";
 
 export default function AboutGuide() {
   return (
-    <section className="section-padding border-t-2 border-foreground">
+    <section className="section-padding border-t border-border">
       <div className="container-custom max-w-5xl">
         <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
           Built around the everyday work of an interior business

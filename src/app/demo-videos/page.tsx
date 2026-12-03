@@ -6,7 +6,6 @@ import {
   FileText,
   Headphones,
   Languages,
-  MonitorPlay,
   Sparkles,
 } from "lucide-react";
 import Header from "@/components/Header";
@@ -46,7 +45,7 @@ export default function DemoVideosPage() {
       <Header />
       <JsonLd data={[breadcrumbSchema([{ name: "Demo Videos", path: "/demo-videos" }])]} />
       <main className="pt-28">
-        <section className="border-b-2 border-foreground pb-10 pt-6 md:pb-12 md:pt-8">
+        <section className="border-b border-border pb-10 pt-6 md:pb-12 md:pt-8">
           <div className="container-custom relative">
             <nav aria-label="Breadcrumb" className="mb-6 flex gap-3 text-sm text-muted-foreground">
               <Link href="/" className="hover:text-primary">
@@ -57,9 +56,6 @@ export default function DemoVideosPage() {
             </nav>
             <div className="grid items-end gap-6 lg:grid-cols-[1.5fr_1fr]">
               <div>
-                <p className="mb-5 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
-                  <MonitorPlay className="h-4 w-4" aria-hidden="true" /> The Intorza demo room
-                </p>
                 <h1 className="max-w-3xl font-display text-5xl font-bold leading-[1.05] tracking-tight md:text-7xl">
                   Less guesswork.
                   <br />
@@ -88,7 +84,7 @@ export default function DemoVideosPage() {
           aria-labelledby="demo-title"
         >
           <div className="container-custom">
-            <div className="mb-8 flex flex-wrap items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest">
+            <div className="mb-8 flex flex-wrap items-center gap-3 font-sans text-xs font-bold uppercase tracking-widest">
               <span className="bg-primary px-3 py-2 text-white">Demo #1</span>
               <span className="flex items-center gap-2 border border-border px-3 py-2">
                 <Languages className="h-4 w-4" aria-hidden="true" /> English
@@ -107,7 +103,7 @@ export default function DemoVideosPage() {
                 designers and contractors preparing their next client proposal.
               </p>
             </div>
-            <div className="border-2 border-foreground shadow-[6px_6px_0_0_var(--foreground)] md:shadow-[10px_10px_0_0_var(--foreground)]">
+            <div className="border border-border rounded-2xl shadow-none md:shadow-[10px_10px_0_0_var(--foreground)]">
               <DemoVideoPlayer />
             </div>
             <div className="mt-8 flex items-start gap-3 text-sm leading-relaxed text-muted-foreground">
@@ -126,10 +122,10 @@ export default function DemoVideosPage() {
           className="scroll-mt-28 border-t-2 border-foreground bg-primary/5 py-14 md:py-20"
         >
           <div className="container-custom">
-            <p className="mb-5 flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+            <p className="mb-5 flex items-center gap-2 font-sans text-sm font-bold uppercase tracking-[0.2em] text-primary">
               <Sparkles className="h-4 w-4" aria-hidden="true" /> AI demos
             </p>
-            <div className="mb-8 flex flex-wrap items-center gap-3 font-mono text-xs font-bold uppercase tracking-widest">
+            <div className="mb-8 flex flex-wrap items-center gap-3 font-sans text-xs font-bold uppercase tracking-widest">
               <span className="bg-primary px-3 py-2 text-white">Demo #2</span>
               <span className="flex items-center gap-2 border border-border px-3 py-2">
                 <Languages className="h-4 w-4" aria-hidden="true" /> Hindi
@@ -148,7 +144,7 @@ export default function DemoVideosPage() {
                 along at your own pace and see how AI fits into your quotation workflow.
               </p>
             </div>
-            <div className="border-2 border-foreground shadow-[6px_6px_0_0_var(--foreground)] md:shadow-[10px_10px_0_0_var(--foreground)]">
+            <div className="border border-border rounded-2xl shadow-none md:shadow-[10px_10px_0_0_var(--foreground)]">
               <DemoVideoPlayer
                 src="/videos/intorza-ai-floor-quotation-demo-hindi.mp4"
                 title="Demo #2: AI Floor Quotation Demo Hindi"
@@ -173,7 +169,7 @@ export default function DemoVideosPage() {
 
         <section className="border-y-2 border-foreground bg-muted/40 py-14 md:py-20">
           <div className="container-custom">
-            <p className="mb-4 font-mono text-xs font-bold uppercase tracking-[0.2em] text-primary">
+            <p className="mb-4 font-sans text-sm font-bold uppercase tracking-[0.2em] text-primary">
               Watch. Understand. Try it.
             </p>
             <h2 className="mb-10 font-display text-3xl font-bold md:text-4xl">
@@ -215,8 +211,8 @@ export default function DemoVideosPage() {
                 ))}
               </ul>
             </div>
-            <div className="border-2 border-foreground bg-secondary p-7 text-white shadow-[6px_6px_0_0_var(--primary)] md:p-10">
-              <p className="mb-5 font-mono text-xs uppercase tracking-[0.2em] text-orange-300">
+            <div className="border border-border bg-secondary p-7 text-white shadow-[6px_6px_0_0_var(--primary)] md:p-10">
+              <p className="mb-5 font-sans text-sm uppercase tracking-[0.2em] text-orange-300">
                 Your next step
               </p>
               <h2 className="mb-4 font-display text-3xl font-bold md:text-4xl">

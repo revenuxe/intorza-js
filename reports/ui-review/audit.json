@@ -1,0 +1,1220 @@
+{
+  "routes": [
+    {
+      "route": "/about",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/ai-quotation-builder",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/ai-quotation-builder",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/2bhk-interior-quotation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/2bhk-interior-quotation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/3bhk-interior-quotation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/3bhk-interior-quotation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-design-quotation-template",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-design-quotation-template",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-format",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-format",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-format-excel",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-format-excel",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-format-pdf",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-format-pdf",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-format-word",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-format-word",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-software",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-quotation-software",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-work-quotation-format",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-work-quotation-format",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/wardrobe-quotation-format",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/modular-kitchen-quotation-format",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/modular-kitchen-quotation-format",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/wardrobe-quotation-format",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/best-interior-quotation-software",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/best-interior-quotation-software",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/cookies",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/cookies",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/contact",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/contact",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/demo-videos",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/demo-videos",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-cost-calculator",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-design-crm",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-cost-calculator",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-design-crm",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-design-crm-quotation-software",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-design-crm-quotation-software",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-design-dashboard",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-design-dashboard",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-invoice-software",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-invoice-software",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-project-management",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-project-management",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-quotation-format",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-quotation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-quotation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-quotation-format",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-quotation-management",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-quotation-management",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-site-measurement",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-site-measurement",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-team-management",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/privacy",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-team-management",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/privacy",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/refund",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/refund",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/electrical-layout-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/electrical-layout-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/false-ceiling-rcp-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/false-ceiling-rcp-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/flooring-layout-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/flooring-layout-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/furniture-layout-plans",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/furniture-layout-plans",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/furniture-working-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/furniture-working-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/interior-elevation-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/interior-elevation-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/interior-execution-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/interior-execution-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/interior-floor-plans",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/interior-floor-plans",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/interior-sections-details",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/interior-sections-details",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/lighting-layout-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/lighting-layout-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/modular-kitchen-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/modular-kitchen-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/tv-unit-working-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/tv-unit-working-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/vanity-bathroom-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/vanity-bathroom-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/wardrobe-working-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/wardrobe-working-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/architects",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/architects",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/architecture-firms",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/architecture-firms",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/bedroom-visualization",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/bedroom-visualization",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/cad-drawings-sketches-to-3d",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/color-furniture-visualization-brief",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/cad-drawings-sketches-to-3d",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/color-furniture-visualization-brief",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/design-concept-visualization",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/design-concept-visualization",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/dining-area-visualization",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/dining-area-visualization",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/floor-plan-to-3d-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/floor-plan-to-3d-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/foyer-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/foyer-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/full-home-visualization",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/full-home-visualization",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/home-office-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/home-office-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-companies",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-companies",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-contractors",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-design-studios",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-contractors",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-design-studios",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-designers",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-rendering-project-brief",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-designers",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/kids-bedroom-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/kids-bedroom-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/interior-rendering-project-brief",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/living-room-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/kitchen-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/kitchen-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/living-room-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/master-bedroom-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/master-bedroom-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/material-finish-rendering-brief",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/material-finish-rendering-brief",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/office-commercial-interiors",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/office-commercial-interiors",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/photorealistic-interior-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/photorealistic-interior-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/reference-images-for-3d-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/reference-images-for-3d-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/site-photos-for-interior-rendering",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/site-photos-for-interior-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/architectural-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/360-interior-visualization",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/360-interior-visualization",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/architectural-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/camera-path-visualization",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/camera-path-visualization",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/commercial-interior-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/interior-presentation-video",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/commercial-interior-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/interior-presentation-video",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/interior-walkthrough-animation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/interior-walkthrough-animation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/residential-interior-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/residential-interior-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/room-to-room-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/room-to-room-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/commercial-interiors-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/commercial-interiors-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/dining-area-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/foyer-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/dining-area-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/foyer-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/full-home-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/full-home-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/home-office-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/home-office-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/kitchen-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/living-room-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/kitchen-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/living-room-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/master-bedroom-walkthrough",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/spaces/master-bedroom-walkthrough",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/boq-from-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/boq-from-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/boq-from-floor-plans",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/boq-from-floor-plans",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/boq-preparation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/boq-preparation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/interior-cost-estimation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/interior-cost-estimation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/item-wise-estimation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/item-wise-estimation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/material-estimation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/material-estimation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/quantity-takeoff",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/quantity-takeoff",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/quotation-preparation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/quotation-preparation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/room-wise-boq",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/room-wise-boq",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/bedroom-boq",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/bedroom-boq",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/dining-room-boq",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/dining-room-boq",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/foyer-boq",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/foyer-boq",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/kids-room-boq",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/kids-room-boq",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/kitchen-boq",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/kitchen-boq",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/living-room-boq",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/living-room-boq",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/master-bedroom-boq",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/master-bedroom-boq",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/utility-other-spaces-boq",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/interior-boq-cost-estimation/rooms/utility-other-spaces-boq",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/architects",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/architects",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/design-studios",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/design-studios",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/guides/interior-design-portfolio",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/guides/interior-design-portfolio",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/guides/interior-design-project-pages",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/guides/interior-design-project-pages",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/guides/interior-design-service-pages",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/guides/interior-design-service-pages",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/guides/interior-website-enquiry-flow",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/guides/interior-website-enquiry-flow",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/interior-contractors",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/interior-contractors",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/interior-designers",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/interior-designers",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/terms",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/terms",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 460,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "status": "passed"
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "status": "passed"
+    }
+  ],
+  "interactions": [
+    "Mobile modal navigation, Escape dismissal, focus restoration, scroll restoration and product navigation",
+    "Desktop product navigation and Escape dismissal",
+    "All eight product images load and card guidance expands",
+    "Workflow explorer switches screens and supports keyboard navigation",
+    "Calculator totals and accessible selection states",
+    "AI demo retains silent inline playback",
+    "Contact form controls accept valid input without submitting an enquiry"
+  ],
+  "failures": [],
+  "runtimeErrors": []
+}

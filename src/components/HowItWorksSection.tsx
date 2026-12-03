@@ -50,7 +50,7 @@ const quotationSteps = [
   },
 ];
 const HowItWorksSection = ({ quotation = false }: { quotation?: boolean }) => (
-  <section id="how-it-works" className="section-padding border-b-2 border-foreground">
+  <section id="how-it-works" className="section-padding border-b border-border">
     <div className="container-custom">
       <div className="mb-14 max-w-3xl text-left">
         <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
@@ -75,9 +75,9 @@ const HowItWorksSection = ({ quotation = false }: { quotation?: boolean }) => (
         {(quotation ? quotationSteps : steps).map((step) => (
           <div
             key={step.number}
-            className="frame-hard-sm p-6 transition-transform duration-150 hover:translate-x-[5px] hover:translate-y-[5px] hover:shadow-none"
+            className="frame-hard-sm p-6 transition-transform duration-150 hover:-translate-y-1 hover:shadow-none"
           >
-            <div className="mb-8 inline-flex h-10 w-10 items-center justify-center border-2 border-foreground bg-[color-mix(in_oklab,var(--intorza-amber)_25%,transparent)] font-mono text-xs font-bold text-foreground">
+            <div className="mb-8 inline-flex h-10 w-10 items-center justify-center border border-border bg-[color-mix(in_oklab,var(--intorza-amber)_25%,transparent)] font-sans text-xs font-bold text-foreground">
               {step.number}
             </div>
             <h3 className="font-display text-xl font-semibold text-foreground mb-3">

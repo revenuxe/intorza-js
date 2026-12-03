@@ -8,7 +8,7 @@ const CTASection = ({ quotation = false }: { quotation?: boolean }) => {
     { icon: Users, label: "Manage Clients" },
   ];
   return (
-    <section className="section-padding relative overflow-hidden border-t-2 border-foreground bg-primary">
+    <section className="section-padding relative overflow-hidden border-t border-border bg-primary">
       <div className="container-custom relative z-10">
         <div className="max-w-4xl text-left">
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6">
@@ -20,9 +20,9 @@ const CTASection = ({ quotation = false }: { quotation?: boolean }) => {
               </>
             ) : (
               <>
-                Start Managing Your
+                Make space for your
                 <br />
-                Interior Projects Today
+                next great project.
               </>
             )}
           </h2>
@@ -38,8 +38,8 @@ const CTASection = ({ quotation = false }: { quotation?: boolean }) => {
                 href="https://app.intorza.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 border-2 border-primary-foreground px-5 py-4 font-display text-xs font-bold uppercase tracking-[0.14em] text-primary-foreground transition-transform duration-150 hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none"
-                style={{ boxShadow: "4px 4px 0 0 var(--primary-foreground)" }}
+                className="flex items-center gap-3 rounded-xl border border-primary-foreground/30 px-5 py-4 font-display text-sm font-medium text-primary-foreground transition-transform duration-150 hover:-translate-y-1 hover:shadow-none"
+
               >
                 <a.icon className="w-5 h-5" />
                 {a.label}

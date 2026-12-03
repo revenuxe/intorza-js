@@ -108,7 +108,7 @@ export default function QuotationFormatPage() {
           </p>
 
           <div className="frame-hard p-6 md:p-8 mb-6 overflow-x-auto">
-            <div className="flex flex-wrap justify-between gap-4 border-b-2 border-foreground pb-4 mb-4">
+            <div className="flex flex-wrap justify-between gap-4 border-b border-border pb-4 mb-4">
               <div>
                 <div className="font-display text-xl font-bold">QUOTATION</div>
                 <div className="text-sm text-muted-foreground">
@@ -129,7 +129,7 @@ export default function QuotationFormatPage() {
                 project
               </caption>
               <thead>
-                <tr className="border-b-2 border-foreground text-left font-mono text-[10px] uppercase tracking-[0.14em]">
+                <tr className="border-b border-border text-left font-sans text-xs uppercase tracking-[0.14em]">
                   <th className="py-2 pr-2">Room</th>
                   <th className="pr-2">Item</th>
                   <th className="pr-2">Specification</th>
@@ -173,7 +173,7 @@ export default function QuotationFormatPage() {
                 </tr>
               </tfoot>
             </table>
-            <div className="mt-6 grid gap-4 border-t-2 border-foreground pt-4 text-sm md:grid-cols-2">
+            <div className="mt-6 grid gap-4 border-t border-border pt-4 text-sm md:grid-cols-2">
               <div>
                 <div className="font-semibold mb-1">Payment schedule</div>
                 <p className="text-muted-foreground">
@@ -189,7 +189,7 @@ export default function QuotationFormatPage() {
               </div>
             </div>
           </div>
-          <p className="text-xs text-muted-foreground mb-10">
+          <p className="text-sm text-muted-foreground mb-10">
             Rates in this sample are illustrative only. Use your own local rates.
           </p>
 

@@ -220,7 +220,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </nav>
             </details>
             <div className="hidden lg:block">
-              <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-widest text-primary">
+              <p className="mb-3 px-3 text-sm font-semibold uppercase tracking-widest text-primary">
                 On this page
               </p>
               <nav aria-label="On this page">{contents}</nav>
@@ -439,7 +439,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                   href={articlePath(a.slug)}
                   className="group rounded-xl border border-border bg-background p-6 hover:border-primary"
                 >
-                  <p className="text-xs font-semibold text-primary">{categoryLabels[a.category]}</p>
+                  <p className="text-sm font-semibold text-primary">{categoryLabels[a.category]}</p>
                   <h3 className="mt-3 font-display text-xl font-semibold leading-snug group-hover:text-primary">
                     {a.title}
                   </h3>

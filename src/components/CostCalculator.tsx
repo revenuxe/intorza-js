@@ -25,7 +25,7 @@ export default function CostCalculator() {
   const gst = work * 0.18;
 
   const chip = (active: boolean) =>
-    `border-2 border-foreground px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] ${active ? "bg-primary text-primary-foreground shadow-[3px_3px_0_0_var(--foreground)]" : "bg-card text-foreground"}`;
+    `min-h-11 cursor-pointer rounded-xl border px-4 py-2 text-sm font-medium transition-colors ${active ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:border-primary/50"}`;
 
   return (
     <div className="grid gap-8 lg:grid-cols-2 mb-6">
@@ -37,6 +37,7 @@ export default function CostCalculator() {
               <button
                 key={s}
                 type="button"
+                aria-pressed={size === s}
                 className={chip(size === s)}
                 onClick={() => {
                   setSize(s);
@@ -55,7 +56,7 @@ export default function CostCalculator() {
             min={100}
             value={area}
             onChange={(e) => setArea(Math.max(0, Number(e.target.value)))}
-            className="mt-2 w-full border-2 border-foreground bg-background px-3 py-2"
+            className="mt-2 w-full border border-border bg-background px-3 py-2"
           />
         </label>
         <div>
@@ -65,6 +66,7 @@ export default function CostCalculator() {
               <button
                 key={l}
                 type="button"
+                aria-pressed={level === l}
                 className={chip(level === l)}
                 onClick={() => {
                   setLevel(l);
@@ -83,13 +85,13 @@ export default function CostCalculator() {
             min={0}
             value={rate}
             onChange={(e) => setRate(Math.max(0, Number(e.target.value)))}
-            className="mt-2 w-full border-2 border-foreground bg-background px-3 py-2"
+            className="mt-2 w-full border border-border bg-background px-3 py-2"
           />
         </label>
       </div>
 
       <div className="frame-hard p-6" aria-live="polite">
-        <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="font-sans text-xs font-bold tracking-normal text-muted-foreground">
           Illustrative total (incl. example tax)
         </div>
         <div className="font-display text-4xl font-bold text-primary mb-6">{inr(work + gst)}</div>

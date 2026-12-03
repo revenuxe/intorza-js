@@ -51,7 +51,7 @@ export default function About() {
 
         <section className="section-padding">
           <div className="container-custom grid md:grid-cols-2 gap-12">
-            <div className="bg-card p-8 border-2 border-foreground shadow-[5px_5px_0_0_var(--foreground)]">
+            <div className="bg-card p-8 border border-border rounded-2xl shadow-sm">
               <div className="w-14 h-14 bg-primary/10 flex items-center justify-center mb-6">
                 <Target className="w-7 h-7 text-primary" />
               </div>
@@ -61,7 +61,7 @@ export default function About() {
                 their business operations.
               </p>
             </div>
-            <div className="bg-card p-8 border-2 border-foreground shadow-[5px_5px_0_0_var(--foreground)]">
+            <div className="bg-card p-8 border border-border rounded-2xl shadow-sm">
               <div className="w-14 h-14 bg-secondary/10 flex items-center justify-center mb-6">
                 <Eye className="w-7 h-7 text-secondary" />
               </div>
@@ -82,7 +82,7 @@ export default function About() {
               {values.map((v) => (
                 <div
                   key={v.title}
-                  className="bg-card p-8 border-2 border-foreground shadow-[5px_5px_0_0_var(--foreground)] text-center"
+                  className="bg-card p-8 border border-border rounded-2xl shadow-sm text-center"
                 >
                   <div className="w-16 h-16 bg-primary/10 flex items-center justify-center mx-auto mb-6">
                     <v.icon className="w-8 h-8 text-primary" />

@@ -13,7 +13,7 @@ export default function QuotationArticleCTA({
       aria-label="Create a quotation with Intorza"
       className={`rounded-2xl bg-secondary text-secondary-foreground ${compact ? "my-10 p-6 md:p-8" : "p-7 md:p-10"}`}
     >
-      <p className="text-xs font-semibold uppercase tracking-widest text-secondary-foreground/70">
+      <p className="text-sm font-semibold uppercase tracking-widest text-secondary-foreground/70">
         From reading to doing
       </p>
       <h2

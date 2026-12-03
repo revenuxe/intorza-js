@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Landmark, Receipt, Wallet } from "lucide-react";
+import { ChevronDown, Landmark, Receipt, Wallet } from "lucide-react";
 
 const features = [
   {
@@ -50,12 +50,13 @@ const stages = [
   { name: "At handover", percent: 20 },
 ];
 
-export default function QuotationPayments() {
+export default function QuotationPayments({ compact = false }: { compact?: boolean }) {
+  if (compact) return <section id="gst-and-payments" className="quote-section quote-payment-section"><div className="container-custom quote-payment-grid"><div><h2>The price.<br/><span>The plan to pay.</span></h2><p className="quote-section-intro">Keep tax, payment instructions and agreed stages in the same proposal.</p><div className="quote-payment-details">{features.map(feature => <details key={feature.title}><summary><feature.icon size={19}/><span>{feature.title}</span><ChevronDown size={16}/></summary><div><p>{feature.text}</p><ul>{feature.points.map(point => <li key={point}>{point}</li>)}</ul></div></details>)}</div><Link href="/interior-invoice-software" className="service-inline-cta">Explore invoices & payment tracking</Link></div><aside className="quote-payment-preview" aria-label="Illustrative quotation pricing and payment schedule"><div className="quote-document-heading"><Receipt size={22}/><span>Example proposal</span></div><h3>Home interior quotation</h3><dl>{[["Work subtotal", inr(subtotal)], ["Discount", `−${inr(discount)}`], [`GST (${exampleGstRate}% example)`, inr(gst)]].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}<div className="quote-document-total"><dt>Total</dt><dd>{inr(total)}</dd></div></dl><h4>Payment stages</h4><div className="quote-payment-stages">{stages.map(stage => <div key={stage.name}><strong>{stage.percent}%</strong><span>{stage.name}</span><span>{inr(total * stage.percent / 100)}</span></div>)}</div><p className="quote-example-note">Illustrative figures. Set your own rates, applicable tax and payment terms.</p></aside></div></section>;
   return (
     <section
       id="gst-and-payments"
       aria-labelledby="quotation-payments-title"
-      className="section-padding border-b-2 border-foreground bg-muted/30"
+      className="section-padding border-b border-border bg-muted/30"
     >
       <div className="container-custom">
         <div className="mb-12 max-w-3xl">
@@ -129,7 +130,7 @@ export default function QuotationPayments() {
             aria-label="Illustrative quotation pricing and payment schedule"
             className="frame-hard-sm min-w-0 bg-background"
           >
-            <div className="border-b-2 border-foreground p-6 sm:p-8">
+            <div className="border-b border-border p-6 sm:p-8">
               <p className="text-sm font-semibold text-primary">Illustrative quotation summary</p>
               <h3 className="mt-2 font-display text-2xl font-bold">Home interior proposal</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -149,7 +150,7 @@ export default function QuotationPayments() {
                     <dd className="shrink-0 font-semibold tabular-nums">{value}</dd>
                   </div>
                 ))}
-                <div className="flex flex-wrap justify-between gap-3 border-t-2 border-foreground pt-5 font-display text-2xl font-bold">
+                <div className="flex flex-wrap justify-between gap-3 border-t border-border pt-5 font-display text-2xl font-bold">
                   <dt>Quotation total</dt>
                   <dd className="tabular-nums">{inr(total)}</dd>
                 </div>

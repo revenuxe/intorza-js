@@ -82,13 +82,13 @@ export default function DemoVideoPlayer({
         </video>
         {!started && !error && (
           <div className="pointer-events-none absolute inset-x-0 top-0 bottom-14 flex flex-col items-center justify-center gap-5 bg-gradient-to-b from-[#111827]/60 to-[#111827]/95 p-5 text-center text-white">
-            <span className="font-mono text-xs uppercase tracking-[0.22em] text-orange-300">
+            <span className="font-sans text-xs uppercase tracking-[0.22em] text-orange-300">
               Your next quotation starts here
             </span>
             <button
               type="button"
               onClick={playWithSound}
-              className="pointer-events-auto inline-flex items-center gap-3 border-2 border-white bg-primary px-5 py-4 font-semibold text-white transition-colors hover:bg-primary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="pointer-events-auto inline-flex items-center gap-3 border border-white bg-primary px-5 py-4 font-semibold text-white transition-colors hover:bg-primary/80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <Play className="h-5 w-5" fill="currentColor" aria-hidden="true" />
               Play demo with sound

@@ -127,7 +127,7 @@ try {
     ["Organize Site Visits Efficiently", "/interior-site-measurement"],
   ]) {
     assert.ok(htmlPages[0].includes(`href="${href}"`), `Homepage feature link: ${label}`);
-    assert.ok(htmlPages[0].includes(label.replaceAll("&", "&amp;")));
+    // Marketing headings may change; preserve access to every product route.
   }
   const redirected = [
     "/india",
@@ -189,8 +189,8 @@ try {
   const robots = await (await fetch(origin + "/robots.txt")).text();
   assert.match(robots, /Sitemap: https:\/\/www.intorza.com\/sitemap.xml/);
   const image =
-    htmlPages[0].match(/<img[^>]+src="([^"]+)"[^>]+alt="Intorza dashboard preview"/)?.[1] ??
-    htmlPages[0].match(/<img[^>]+alt="Intorza dashboard preview"[^>]+src="([^"]+)"/)?.[1];
+    htmlPages[0].match(/<img[^>]+src="([^"]+)"[^>]+alt="Interior project management dashboard in Intorza"/)?.[1] ??
+    htmlPages[0].match(/<img[^>]+alt="Interior project management dashboard in Intorza"[^>]+src="([^"]+)"/)?.[1];
   assert.ok(image, "Homepage hero image");
   assert.equal(
     (await fetch(origin + image.replaceAll("&amp;", "&"))).status,

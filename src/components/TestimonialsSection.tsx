@@ -26,7 +26,7 @@ const baseTestimonials = [
 
 const TestimonialsSection = () => {
   return (
-    <section className="section-padding border-y-2 border-foreground bg-secondary text-secondary-foreground overflow-hidden">
+    <section className="section-padding border-y border-border bg-secondary text-secondary-foreground overflow-hidden">
       <div className="container-custom">
         <div className="mb-14 max-w-3xl text-left">
           <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold mb-6">
@@ -41,7 +41,7 @@ const TestimonialsSection = () => {
           {baseTestimonials.map((t) => (
             <div
               key={t.name}
-              className="group relative border-2 border-primary-foreground bg-secondary p-8 shadow-[6px_6px_0_0_var(--primary-foreground)] transition-transform duration-150 hover:translate-x-[6px] hover:translate-y-[6px] hover:shadow-none"
+              className="group relative border border-primary-foreground bg-secondary p-8 rounded-2xl shadow-none transition-transform duration-150 hover:translate-x-[6px] hover:translate-y-[6px] hover:shadow-none"
             >
               <Quote className="absolute top-6 right-6 w-9 h-9 text-primary-foreground/25" />
               <div className="flex gap-1 mb-6">
@@ -51,12 +51,12 @@ const TestimonialsSection = () => {
               </div>
               <p className="text-secondary-foreground/90 leading-relaxed mb-8">"{t.content}"</p>
               <div className="flex items-center gap-4 border-t border-primary-foreground/30 pt-5">
-                <div className="grid h-11 w-11 place-items-center border-2 border-primary-foreground font-display text-lg font-bold">
+                <div className="grid h-11 w-11 place-items-center border border-primary-foreground font-display text-lg font-bold">
                   {t.name.charAt(0)}
                 </div>
                 <div>
                   <div className="font-semibold text-secondary-foreground">{t.name}</div>
-                  <div className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-secondary-foreground/60">
+                  <div className="font-sans text-xs font-bold uppercase tracking-[0.14em] text-secondary-foreground/60">
                     {t.role}, {t.company}
                   </div>
                 </div>

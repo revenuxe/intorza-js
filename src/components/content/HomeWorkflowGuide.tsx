@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function HomeWorkflowGuide() {
   return (
-    <section className="section-padding border-b-2 border-foreground">
+    <section className="section-padding border-b border-border">
       <div className="container-custom">
         <div className="max-w-4xl">
           <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">

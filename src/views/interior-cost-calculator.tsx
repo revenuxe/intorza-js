@@ -23,7 +23,7 @@ export default function CalculatorPage() {
           </p>
 
           <CostCalculator />
-          <p className="text-xs text-muted-foreground mb-16">
+          <p className="text-sm text-muted-foreground mb-16">
             Default rates, room shares and the fixed 18% tax calculation are illustrative planning
             assumptions. They are not a market quotation or a determination of the tax applicable to
             your project.

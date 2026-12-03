@@ -6,7 +6,7 @@ import { SubmitButton } from "@/components/admin/SubmitButton";
 export default function ContactForm({ initialSubject = "" }: { initialSubject?: string }) {
   const [state, action] = useActionState(submitContact, { success: false, message: "" });
   const successMessageRef = useRef<HTMLParagraphElement>(null);
-  const field = "mt-2 block w-full border-2 border-foreground bg-background px-3 py-3";
+  const field = "mt-2 block w-full rounded-xl border border-border bg-white px-4 py-3 text-base transition-colors hover:border-primary/40 focus:border-primary";
 
   useEffect(() => {
     if (!state.success) return;

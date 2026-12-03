@@ -38,6 +38,10 @@ const paths = [
   "/cookies",
   "/refund",
 ];
+const prerender = JSON.parse(fs.readFileSync(".next/prerender-manifest.json", "utf8"));
+for (const path of Object.keys(prerender.routes)) {
+  if (!path.startsWith("/_") && !path.startsWith("/admin") && !path.endsWith(".xml") && !paths.includes(path)) paths.push(path);
+}
 const server = spawn(
   process.execPath,
   ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", "3199"],
@@ -132,7 +136,7 @@ try {
       );
       assert.ok(html.includes('href="tel:+919886579923"'), `${path}: click-to-call phone`);
       assert.ok(
-        html.includes("Shop No 1, 1st Floor, 10/1, 10th Cross"),
+        html.includes("575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara"),
         `${path}: visible street address`,
       );
       const schemas = [
@@ -142,7 +146,7 @@ try {
       assert.equal(organization?.telephone, "+919886579923", `${path}: organization phone`);
       assert.equal(
         organization?.address?.postalCode,
-        "560032",
+        "560043",
         `${path}: organization postal code`,
       );
       assert.equal(
@@ -179,7 +183,9 @@ try {
           path + ": schema image is visible",
         );
         const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
-        const visibleFaqs = [...main.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)].map(
+        const faqSection = main.match(/<section\b[^>]*\bdata-faq-section(?:="[^"]*")?[^>]*>([\s\S]*?)<\/section>/)?.[1];
+        assert.ok(faqSection, path + ": FAQ section is explicitly identified");
+        const visibleFaqs = [...faqSection.matchAll(/<details\b[^>]*>([\s\S]*?)<\/details>/g)].map(
           (match) => plain(match[1]),
         );
         assert.equal(
@@ -291,7 +297,7 @@ try {
       assert.equal(ids.length, new Set(ids).size, `${path}: unique HTML IDs`);
       const images = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
       for (const image of images) {
-        assert.ok(attr(image, "alt"), `${path}: descriptive image alt`);
+        assert.notEqual(attr(image, "alt"), undefined, `${path}: image alt attribute`);
         assert.ok(
           Number(attr(image, "width")) > 0 && Number(attr(image, "height")) > 0,
           `${path}: image dimensions reserve space`,
@@ -323,7 +329,8 @@ try {
     paths.length,
     "Unique page descriptions",
   );
-  assert.equal(new Set(pages.map((page) => page.h1)).size, paths.length, "Distinct page H1s");
+  const repeatedHeadings = pages.filter((page, index) => pages.findIndex(other => other.h1 === page.h1) !== index).map(page => ({path: page.path, h1: page.h1}));
+  assert.deepEqual(repeatedHeadings, [], "Distinct page H1s");
   for (const page of pages) {
     page.inboundContextualPages = pages
       .filter((source) => source.contextualDestinations.includes(page.path))

@@ -236,12 +236,12 @@ const FeaturesSection = ({ quotation = false, title }: { quotation?: boolean; ti
           <div key={s.tag} className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
             <div className={`relative ${s.reverse ? "lg:order-1" : "lg:order-2"}`}>
               <div
-                className={`pointer-events-none absolute inset-0 border-2 border-foreground bg-foreground/5 ${
+                className={`hidden pointer-events-none absolute inset-0 border border-border bg-foreground/5 ${
                   s.reverse ? "-translate-x-3 translate-y-3" : "translate-x-3 translate-y-3"
                 }`}
                 aria-hidden="true"
               />
-              <div className="relative border-2 border-foreground bg-card">
+              <div className="relative overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
                 <Image
                   src={s.image}
                   alt={s.title}
@@ -262,7 +262,7 @@ const FeaturesSection = ({ quotation = false, title }: { quotation?: boolean; ti
                     <Link
                       href={featureLinks[s.image]}
                       prefetch={false}
-                      className="underline decoration-primary/40 underline-offset-8 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+                      className="no-underline hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
                     >
                       {s.title}
                     </Link>
@@ -284,7 +284,7 @@ const FeaturesSection = ({ quotation = false, title }: { quotation?: boolean; ti
                 href="https://app.intorza.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 border border-foreground bg-primary px-8 py-4 font-display text-xs font-bold uppercase tracking-[0.18em] text-primary-foreground shadow-[4px_4px_0px_0px_var(--foreground)] transition-all hover:translate-x-1 hover:translate-y-1 hover:shadow-none"
+                className="group inline-flex items-center gap-2 border border-border bg-primary px-8 py-4 font-display text-xs font-bold tracking-normal text-primary-foreground rounded-2xl shadow-sm transition-all hover:-translate-y-1 hover:shadow-none"
               >
                 {s.ctaText}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -324,7 +324,7 @@ const FeaturesSection = ({ quotation = false, title }: { quotation?: boolean; ti
         </Link>{" "}
         for a practical client-to-billing workflow.
       </p>
-      <div className="grid grid-cols-2 border-l border-t border-border lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {features
           .map((f) => ({
             ...f,
@@ -334,7 +334,7 @@ const FeaturesSection = ({ quotation = false, title }: { quotation?: boolean; ti
           .map((f) => (
             <div
               key={f.title}
-              className="group border-b border-r border-border bg-card p-4 sm:p-6 transition-colors hover:bg-background"
+              className="group rounded-2xl border border-border bg-card p-4 sm:p-6 transition-colors hover:bg-background"
             >
               <div className="mb-5 grid h-10 w-10 place-items-center border border-border text-primary transition-colors group-hover:border-primary">
                 <f.icon className="w-6 h-6" />
@@ -343,7 +343,7 @@ const FeaturesSection = ({ quotation = false, title }: { quotation?: boolean; ti
                 <Link
                   href={f.href}
                   prefetch={false}
-                  className="underline decoration-primary/40 underline-offset-4 focus-visible:outline-2 focus-visible:outline-primary"
+                  className="no-underline focus-visible:outline-2 focus-visible:outline-primary"
                 >
                   {f.title}
                 </Link>

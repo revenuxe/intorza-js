@@ -1,7 +1,7 @@
 import Link from "next/link";
 export default function ProductResources() {
   return (
-    <section className="section-padding bg-muted/30 border-b-2 border-foreground">
+    <section className="section-padding bg-muted/30 border-b border-border">
       <div className="container-custom">
         <h2 className="font-display text-3xl md:text-4xl font-bold mb-5">
           Build a clearer interior quotation workflow

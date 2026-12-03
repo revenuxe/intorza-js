@@ -39,3 +39,6 @@ supabase/.temp/
 
 # Private security audit source archive
 .audit/
+
+# Local isolated checkouts
+.worktrees/

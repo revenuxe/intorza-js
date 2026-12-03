@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, FileText, Palette, Send, Users } from "lucide-react";
+import { Check, ChevronDown, FileText, Palette, Send, Users } from "lucide-react";
 
 export const quotationCapabilityGroups = [
   {
@@ -116,12 +116,13 @@ export const quotationCapabilityNames = quotationCapabilityGroups.flatMap((group
   group.features.map(([name]) => name),
 );
 
-export default function QuotationCapabilities() {
+export default function QuotationCapabilities({ compact = false }: { compact?: boolean }) {
+  if (compact) return <div id="quotation-capabilities" className="quote-capability-details">{quotationCapabilityGroups.map(group => <details key={group.title}><summary><span><group.icon size={19}/>{group.title}</span><ChevronDown size={17}/></summary><div className="quote-capability-content"><p>{group.description}</p><ul>{group.features.map(([title, description]) => <li key={title}><h4>{title}</h4><p>{description}</p></li>)}</ul><Link href={group.href} className="service-inline-cta">{group.link}</Link></div></details>)}</div>;
   return (
     <section
       id="quotation-capabilities"
       aria-labelledby="quotation-capabilities-title"
-      className="section-padding border-b-2 border-foreground"
+      className="section-padding border-b border-border"
     >
       <div className="container-custom">
         <div className="mb-10 max-w-3xl">

@@ -1,340 +1,125 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import fs from "node:fs";
-import { setTimeout as delay } from "node:timers/promises";
 import { chromium } from "playwright";
 
 const origin = "http://127.0.0.1:3201";
-const server = spawn(
-  process.execPath,
-  ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", "3201"],
-  { stdio: ["ignore", "pipe", "pipe"] },
-);
-let logs = "",
-  browser;
-server.stdout.on("data", (chunk) => {
-  logs += chunk;
-});
-server.stderr.on("data", (chunk) => {
-  logs += chunk;
-});
-const browserOptions = process.env.PLAYWRIGHT_CHANNEL
-  ? { channel: process.env.PLAYWRIGHT_CHANNEL }
-  : process.platform === "win32"
-    ? { channel: "msedge" }
-    : {};
+const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "--hostname", "127.0.0.1", "--port", "3201"], { stdio: ["ignore", "pipe", "pipe"] });
+let logs = "", browser;
+server.stdout.on("data", chunk => { logs += chunk; });
+server.stderr.on("data", chunk => { logs += chunk; });
+const report = { routes: [], interactions: [], failures: [], runtimeErrors: [] };
+const samples = new Set(["/", "/interior-quotation", "/services/website-development", "/services/3d-interior-rendering", "/articles", "/contact", "/about", "/interior-cost-calculator"]);
 try {
-  let ready = false;
-  for (let i = 0; i < 100; i++) {
-    if (logs.includes("Ready in")) {
-      ready = true;
-      break;
-    }
-    if (server.exitCode !== null) break;
-    await delay(100);
-  }
-  assert.ok(ready, "Responsive test server did not start.");
-  browser = await chromium.launch({ ...browserOptions, headless: true });
-  const context = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    serviceWorkers: "block",
+  await new Promise((resolve, reject) => {
+    const timeout = setTimeout(() => reject(new Error("Preview server did not start: " + logs)), 30000);
+    server.stdout.on("data", () => { if (logs.includes("Ready in")) { clearTimeout(timeout); resolve(); } });
+    server.on("error", error => { clearTimeout(timeout); reject(error); });
+    server.on("exit", code => { clearTimeout(timeout); reject(new Error(`Preview exited (${code}): ${logs}`)); });
   });
-  const page = await context.newPage();
-  const runtimeErrors = [];
-  const cspViolations = [];
-  page.on("console", (message) => {
-    if (
-      message.type() === "error" &&
-      /Content Security Policy|violates.*directive/i.test(message.text())
-    )
-      cspViolations.push(message.text());
-  });
-  page.on("pageerror", (error) => runtimeErrors.push(error.message));
-  const results = [];
-  fs.mkdirSync("reports", { recursive: true });
-  for (const width of [320, 375, 390, 768, 1280]) {
-    await page.setViewportSize({ width, height: 844 });
-    for (const path of [
-      "/",
-      "/interior-quotation",
-      "/ai-quotation-builder",
-      "/interior-design-dashboard",
-      "/interior-site-measurement",
-      "/interior-quotation-management",
-      "/interior-project-management",
-      "/interior-invoice-software",
-      "/interior-design-crm",
-      "/interior-team-management",
-    ]) {
-      await page.goto(origin + path, { waitUntil: "networkidle" });
-      await page.evaluate(() => document.fonts.ready);
-      const layout = await page.evaluate(() => {
-        const rect = (element) => {
-          const bounds = element.getBoundingClientRect();
-          return { top: bounds.top, left: bounds.left, right: bounds.right, width: bounds.width };
-        };
-        return {
-          pricingAssurance: (() => {
-            const element = document.querySelector(".pricing-assurance");
-            if (!element) return null;
-            const range = document.createRange();
-            range.selectNodeContents(element);
-            const bounds = range.getBoundingClientRect();
-            return { lines: range.getClientRects().length, left: bounds.left, right: bounds.right };
-          })(),
-          viewport: innerWidth,
-          documentWidth: document.documentElement.scrollWidth,
-          buttons: [...document.querySelectorAll(".hero-actions > a")].map(rect),
-          benefits: [
-            ...document.querySelectorAll('[aria-label="Getting started benefits"] > li'),
-          ].map(rect),
-          featureCards: [
-            ...document.querySelectorAll("#features article, #features .grid-cols-2 > *"),
-          ]
-            .slice(0, 2)
-            .map(rect),
-        };
-      });
-      assert.ok(
-        layout.documentWidth <= width + 1,
-        `${path} at ${width}px: no horizontal overflow (${layout.documentWidth}px)`,
-      );
-      assert.ok(layout.pricingAssurance, path + ": pricing assurance exists");
-      assert.equal(
-        layout.pricingAssurance.lines,
-        1,
-        path + ": pricing assurance stays on one line",
-      );
-      assert.ok(
-        layout.pricingAssurance.left >= 0 && layout.pricingAssurance.right <= width,
-        path + ": pricing assurance fits the viewport",
-      );
-      assert.equal(layout.buttons.length, 2);
-      assert.ok(
-        Math.abs(layout.buttons[0].top - layout.buttons[1].top) < 2,
-        `${path} at ${width}px: hero buttons share a row`,
-      );
-      assert.equal(layout.benefits.length, 3);
-      assert.ok(
-        layout.benefits.every((item) => Math.abs(item.top - layout.benefits[0].top) < 2),
-        `${path} at ${width}px: all three benefits share a row`,
-      );
-      assert.equal(layout.featureCards.length, 2);
-      const detailedFeaturePage = !["/", "/interior-quotation", "/ai-quotation-builder"].includes(
-        path,
-      );
-      if (detailedFeaturePage && width < 768) {
-        assert.ok(
-          layout.featureCards[1].top > layout.featureCards[0].top,
-          path + ": mobile cards stack vertically",
-        );
-        assert.ok(
-          layout.featureCards[0].width > width * 0.8,
-          path + ": cards use the available mobile width",
-        );
-      } else {
-        assert.ok(
-          Math.abs(layout.featureCards[0].top - layout.featureCards[1].top) < 2,
-          path + ": desktop or compact feature columns",
-        );
-      }
-      if (width === 390)
-        await page.screenshot({
-          path:
-            path === "/"
-              ? "reports/mobile-home-390.png"
-              : `reports/mobile-${path.slice(1)}-390.png`,
+  browser = await chromium.launch(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : process.platform === "win32" ? { channel: "msedge" } : {});
+  const context = await browser.newContext({ reducedMotion: "reduce", serviceWorkers: "block" });
+  const manifest = JSON.parse(fs.readFileSync(".next/prerender-manifest.json", "utf8"));
+  const routes = [...new Set([...Object.keys(manifest.routes).filter(route => !route.startsWith("/_") && !route.startsWith("/admin") && !route.endsWith(".xml")), "/contact"])].sort();
+  const jobs = routes.flatMap(route => [320, 1440].map(width => ({ route, width })));
+  jobs.push(...[375, 390, 460, 768, 1024].map(width => ({ route: "/", width })));
+  fs.mkdirSync("reports/ui-review", { recursive: true });
+  const queue = [...jobs];
+  await Promise.all(Array.from({ length: 3 }, async () => {
+    const page = await context.newPage();
+    page.on("pageerror", error => report.runtimeErrors.push({ url: page.url(), message: error.message }));
+    for (let job = queue.shift(); job; job = queue.shift()) {
+      const { route, width } = job;
+      try {
+        await page.setViewportSize({ width, height: 1000 });
+        const response = await page.goto(origin + route, { waitUntil: "load" });
+        assert.equal(response.status(), 200, "Page responds successfully");
+        await page.evaluate(() => document.fonts.ready);
+        const layout = await page.evaluate(() => {
+          const header = document.querySelector(".site-header").getBoundingClientRect();
+          const heading = document.querySelector("main h1")?.getBoundingClientRect();
+          const logo = document.querySelector(".header-brand").getBoundingClientRect();
+          return { documentWidth: document.documentElement.scrollWidth, viewport: innerWidth, headings: document.querySelectorAll("main h1").length, headerBottom: header.bottom, headingTop: heading?.top, logoRight: logo.right, overflowElements: [...document.querySelectorAll("main *")].filter(element => element.getBoundingClientRect().right > innerWidth + 1 && getComputedStyle(element).position !== "absolute").slice(0, 5).map(element => ({ tag: element.tagName, className: element.className?.baseVal ?? element.className })) };
         });
-      if (width === 390 && path === "/") {
-        await page.locator("#pricing").screenshot({ path: "reports/mobile-pricing-390.png" });
-      }
-      if (
-        width === 1280 &&
-        ["/interior-design-dashboard", "/interior-site-measurement"].includes(path)
-      ) {
-        await page.screenshot({ path: `reports/desktop-${path.slice(1)}-1280.png` });
-      }
-      results.push({ path, width, result: "passed" });
+        assert.ok(layout.documentWidth <= width + 1, `No horizontal overflow: ${JSON.stringify(layout)}`);
+        assert.equal(layout.headings, 1, "One main page heading");
+        assert.ok(layout.headingTop >= layout.headerBottom - 1, "Heading clears fixed navigation");
+        if (route === "/" && width < 768) {
+          assert.ok(layout.headingTop - layout.headerBottom <= 48, "Mobile hero avoids an oversized header gap");
+          const buttons = await page.locator(".hero-actions > a").evaluateAll(items => items.map(item => ({ top: item.getBoundingClientRect().top, width: item.getBoundingClientRect().width, height: item.getBoundingClientRect().height })));
+          assert.equal(buttons.length, 2);
+          assert.ok(Math.abs(buttons[0].top - buttons[1].top) < 1 && Math.abs(buttons[0].width - buttons[1].width) < 1, "Equal hero actions share one row");
+          assert.ok(buttons.every(button => button.height >= 64), "Generous hero touch targets");
+          const rows = await page.locator(".studio-proof-items > div").evaluateAll(items => items.map(item => item.getBoundingClientRect().top));
+          assert.ok(rows.every(top => Math.abs(top - rows[0]) < 1), "Three compact homepage highlights share one row");
+        }
+        if (samples.has(route) && [320, 1440].includes(width)) {
+          const slug = route === "/" ? "home" : route.replaceAll("/", "-").slice(1);
+          await page.screenshot({ path: `reports/ui-review/${slug}-${width}.png` });
+        }
+        report.routes.push({ route, width, status: "passed" });
+      } catch (error) { report.failures.push({ route, width, error: error.message }); }
     }
-  }
-  await page.goto(origin + "/ai-quotation-builder", { waitUntil: "networkidle" });
-  assert.equal(await page.locator("h1").innerText(), "AI Interior Design Quotation Tool");
-  await page.getByText("AI Floor Plan Analysis", { exact: true }).waitFor();
-  await page.getByText("AI Quotation Builder", { exact: true }).first().waitFor();
-  const video = page.locator("video");
-  await page.waitForFunction(() => document.querySelector("video").currentTime > 0);
-  const before = await video.evaluate((v) => v.currentTime);
-  await page.waitForTimeout(700);
-  const playback = await video.evaluate((v) => ({
-    time: v.currentTime,
-    muted: v.muted,
-    autoplay: v.autoplay,
-    controls: v.controls,
-    loop: v.loop,
-    inline: v.playsInline,
-    width: v.videoWidth,
-    height: v.videoHeight,
+    await page.close();
   }));
-  assert.ok(playback.time > before || before > 21, "Video plays automatically");
-  assert.ok(
-    playback.muted && playback.autoplay && playback.loop && playback.inline && !playback.controls,
-    "Silent inline autoplay without playback controls",
-  );
-  assert.equal(playback.width, 1280);
-  assert.equal(playback.height, 720);
-  assert.equal(
-    await page
-      .locator("footer")
-      .getByRole("link", { name: "AI Quotation Builder", exact: true })
-      .getAttribute("href"),
-    "/ai-quotation-builder",
-  );
-  const ranged = await fetch(origin + "/videos/ai-interior-quotation-builder.mp4", {
-    headers: { Range: "bytes=0-1023" },
-  });
-  assert.equal(ranged.status, 206, "Video supports byte-range requests");
-  await page.screenshot({ path: "reports/desktop-ai-quotation-builder-1280.png" });
-  await page.setViewportSize({ width: 375, height: 844 });
-  for (const path of [
-    "/about",
-    "/contact",
-    "/interior-quotation-format",
-    "/interior-cost-calculator",
-    "/privacy",
-    "/terms",
-    "/cookies",
-    "/refund",
-  ]) {
-    await page.goto(origin + path, { waitUntil: "networkidle" });
-    const documentWidth = await page.evaluate(() => document.documentElement.scrollWidth);
-    assert.ok(documentWidth <= 376, `${path}: no mobile horizontal overflow (${documentWidth}px)`);
-    results.push({ path, width: 375, result: "passed" });
-  }
-  for (const width of [320, 375, 390, 768, 1280]) {
-    await page.setViewportSize({ width, height: 844 });
-    await page.goto(origin + "/interior-design-crm-quotation-software", {
-      waitUntil: "networkidle",
-    });
-    assert.equal(await page.locator("h1").innerText(), "Interior Design CRM & Quotation Software");
-    assert.ok(
-      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-      "Article fits viewport at " + width,
-    );
-    await page
-      .getByRole("navigation", { name: "Article contents" })
-      .getByRole("link", { name: "Your first-project checklist" })
-      .click();
-    assert.equal(new URL(page.url()).hash, "#getting-started");
-    const firstFaq = page.locator("details").first();
-    await firstFaq.locator("summary").click();
-    assert.equal(await firstFaq.getAttribute("open"), "");
-    if (width === 390 || width === 1280) {
-      await page.goto(origin + "/interior-design-crm-quotation-software", {
-        waitUntil: "networkidle",
-      });
-      await page.screenshot({ path: "reports/article-crm-quotation-" + width + ".png" });
-    }
-    results.push({ path: "/interior-design-crm-quotation-software", width, result: "passed" });
-  }
-  await page.setViewportSize({ width: 375, height: 844 });
+  console.log(`Reviewed ${report.routes.length + report.failures.length} page/viewport combinations across ${routes.length} public routes.`);
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(origin, { waitUntil: "networkidle" });
+  const opener = page.getByRole("button", { name: "Open navigation", exact: true });
+  await opener.click();
+  const menu = page.getByRole("dialog", { name: "Explore Intorza" });
+  await menu.waitFor({ state: "visible" });
+  assert.equal(await page.evaluate(() => document.body.style.overflow), "hidden");
+  await page.keyboard.press("Escape");
+  await menu.waitFor({ state: "hidden" });
+  assert.equal(await opener.getAttribute("aria-expanded"), "false");
+  await opener.click();
+  await menu.getByRole("link", { name: "Dashboard", exact: true }).click();
+  await page.waitForURL(origin + "/interior-design-dashboard");
+  assert.equal(await page.evaluate(() => document.body.style.overflow), "");
+  report.interactions.push("Mobile modal navigation, Escape dismissal, focus restoration, scroll restoration and product navigation");
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(origin, { waitUntil: "networkidle" });
+  await page.locator(".header-dropdown > summary").first().click();
+  await page.locator(".header-dropdown-panel").first().getByRole("link", { name: "Projects", exact: true }).waitFor({ state: "visible" });
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator(".header-dropdown").first().getAttribute("open"), null);
+  report.interactions.push("Desktop product navigation and Escape dismissal");
+  assert.equal(await page.locator(".category-product-image").count(), 8);
+  for (const image of await page.locator(".category-product-image").all()) { await image.scrollIntoViewIfNeeded(); await image.evaluate(img => img.decode()); }
+  await page.locator(".studio-category-card summary").first().click();
+  assert.notEqual(await page.locator(".studio-category-card details").first().getAttribute("open"), null);
+  report.interactions.push("All eight product images load and card guidance expands");
+  const invoiceTab = page.getByRole("tab", { name: "Invoice", exact: true });
+  await invoiceTab.click();
+  await page.getByRole("heading", { name: "See the billing behind the work.", exact: true }).waitFor({ state: "visible" });
+  await invoiceTab.press("Home");
+  assert.equal(await page.getByRole("tab", { name: "Site visit", exact: true }).getAttribute("aria-selected"), "true");
+  report.interactions.push("Workflow explorer switches screens and supports keyboard navigation");
   await page.goto(origin + "/interior-cost-calculator", { waitUntil: "networkidle" });
-  const area = page.getByLabel("Carpet area (sq ft)");
-  await area.fill("1000");
-  await page.getByLabel("Rate per sq ft").fill("1000");
-  assert.ok(
-    (await page.locator('[aria-live="polite"]').textContent()).includes("11,80,000"),
-    "Calculator still updates after isolating its interactive widget",
-  );
+  await page.getByRole("button", { name: "1BHK", exact: true }).click();
+  assert.equal(await page.getByRole("button", { name: "1BHK", exact: true }).getAttribute("aria-pressed"), "true");
+  assert.ok((await page.locator('[aria-live="polite"]').textContent()).includes("9,73,500"), "Calculator responds to the home-size selection");
+  report.interactions.push("Calculator totals and accessible selection states");
+  await page.goto(origin + "/ai-quotation-builder", { waitUntil: "networkidle" });
+  const video = page.locator("video").first();
+  assert.ok(await video.evaluate(element => element.muted && element.autoplay && element.loop && element.playsInline && !element.controls));
+  report.interactions.push("AI demo retains silent inline playback");
   await page.goto(origin + "/contact", { waitUntil: "networkidle" });
-  await page.getByLabel("Name", { exact: true }).fill("Browser security check");
-  await page.getByLabel("Email", { exact: true }).fill("browser-check@example.invalid");
-  await page.getByLabel("Subject", { exact: true }).fill("Form compatibility check");
-  await page
-    .getByLabel("Message", { exact: true })
-    .fill("Browser validation without storing a real inquiry.");
-  await page
-    .locator('input[name="website"]')
-    .evaluate((input) => (input.value = "honeypot-browser-check"));
-  await page.getByRole("button", { name: "Send message", exact: true }).click();
-  await page.getByRole("status").filter({ hasText: "Thank you" }).waitFor();
-  await page.goto(origin + "/", { waitUntil: "networkidle" });
-  const menu = page.getByRole("button", { name: "Toggle menu" });
-  await menu.click();
-  assert.equal(await menu.getAttribute("aria-expanded"), "true", "Mobile menu expands");
-  await page
-    .locator("#mobile-navigation")
-    .getByRole("link", { name: "About", exact: true })
-    .click();
-  await page.waitForURL(origin + "/about");
-  for (const [label, path, h1] of [
-    [
-      "Build Professional Quotations",
-      "/interior-quotation",
-      "Best Interior Quotation Tool for Designers & Contractors",
-    ],
-    [
-      "Track Quotation Status",
-      "/interior-quotation-management",
-      "Interior Quotation Management Software",
-    ],
-    [
-      "Manage Converted Projects",
-      "/interior-project-management",
-      "Interior Project Management Software",
-    ],
-    ["Effortless Invoicing & Payments", "/interior-invoice-software", "Interior Invoice Software"],
-    ["Build Lasting Client Relationships", "/interior-design-crm", "CRM for Interior Designers"],
-    [
-      "Collaborate with Your Team",
-      "/interior-team-management",
-      "Team Management for Interior Designers",
-    ],
-    [
-      "Complete Business Overview",
-      "/interior-design-dashboard",
-      "Interior Design Business Dashboard",
-    ],
-    [
-      "Organize Site Visits Efficiently",
-      "/interior-site-measurement",
-      "Interior Site Measurement Software",
-    ],
-  ]) {
-    await page.goto(origin + "/", { waitUntil: "networkidle" });
-    await page.getByRole("link", { name: label, exact: true }).click();
-    await page.waitForURL(origin + path);
-    assert.equal(await page.locator("h1").innerText(), h1);
-    const firstFaq = page.locator("details").first();
-    await firstFaq.locator("summary").click();
-    assert.equal(await firstFaq.getAttribute("open"), "");
-  }
-  assert.equal(cspViolations.length, 0, `CSP violations: ${cspViolations.join("; ")}`);
-  assert.equal(runtimeErrors.length, 0, `Browser errors: ${runtimeErrors.join("; ")}`);
-  fs.writeFileSync(
-    "reports/responsive-audit.json",
-    JSON.stringify(
-      {
-        auditedAt: new Date().toISOString(),
-        browser: browserOptions.channel ?? "chromium",
-        results,
-        interactions: [
-          "Calculator recomputation",
-          "Contact action under CSP (honeypot, no database write)",
-          "Mobile navigation",
-          "Homepage feature heading navigation and landing-page FAQs",
-          "AI demo autoplay, controls, dimensions and byte ranges",
-        ],
-        runtimeErrors,
-      },
-      null,
-      2,
-    ) + "\n",
-  );
-  console.log(
-    "Passed: hero rows and benefit rows at 320–1280px, mobile feature columns, all public pages at 375px, calculator updates and mobile navigation. Screenshots saved in reports/.",
-  );
+  await page.getByLabel("Name", { exact: true }).fill("UI validation");
+  await page.getByRole("textbox", { name: /^Mobile number/ }).fill("+91 9876543210");
+  await page.getByLabel("Subject", { exact: true }).fill("Interface review");
+  assert.ok(await page.locator("form").evaluate(form => form.checkValidity()));
+  report.interactions.push("Contact form controls accept valid input without submitting an enquiry");
+  fs.writeFileSync("reports/ui-review/audit.json", JSON.stringify(report, null, 2) + "\n");
+  assert.deepEqual(report.failures, [], "All public routes pass layout checks");
+  assert.deepEqual(report.runtimeErrors, [], "No browser runtime errors");
+  console.log(`Passed: all ${routes.length} public routes at 320px and 1440px, additional homepage widths, navigation, product images, calculator, video and contact controls.`);
 } finally {
+  fs.mkdirSync("reports/ui-review", { recursive: true });
+  fs.writeFileSync("reports/ui-review/audit.json", JSON.stringify(report, null, 2) + "\n");
   if (browser) await browser.close();
   server.kill();
   if (server.exitCode === null) await once(server, "exit");

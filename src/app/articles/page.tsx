@@ -50,7 +50,6 @@ export default function ArticlesPage() {
         ]}
       />
       <section className="container-custom pb-12 md:pb-16">
-        <p className="mb-5 text-sm font-semibold text-primary">The Intorza resource library</p>
         <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <h1 className="font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl md:text-6xl">

@@ -69,7 +69,7 @@ export default function BestInteriorQuotationSoftware() {
             { value: "Room-wise", label: "Scope and pricing" },
           ]}
         />
-        <section className="section-padding border-b-2 border-foreground">
+        <section className="section-padding border-b border-border">
           <div className="container-custom">
             <Breadcrumbs
               items={[{ name: "Quotation Platform for Interior Designers", href: path }]}
@@ -115,7 +115,7 @@ export default function BestInteriorQuotationSoftware() {
           title="See how quotations connect to your entire interior business"
         />
         <HowItWorksSection quotation />
-        <section className="section-padding border-b-2 border-foreground bg-muted/30">
+        <section className="section-padding border-b border-border bg-muted/30">
           <div className="container-custom max-w-5xl">
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-8">
               Choose the platform around the work you do

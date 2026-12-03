@@ -1,125 +1,99 @@
-"use client";
-import Image from "next/image";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useState } from "react";
-const intorzaLogo = "/intorza-logo.webp";
+﻿"use client";
 
-const Header = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronDown, FileText, LayoutDashboard, Layers3, Menu, Receipt, Ruler, Users, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+
+const products = [
+  { label: "Quotations", href: "/interior-quotation", icon: FileText },
+  { label: "Dashboard", href: "/interior-design-dashboard", icon: LayoutDashboard },
+  { label: "Projects", href: "/interior-project-management", icon: Layers3 },
+  { label: "Invoices & payments", href: "/interior-invoice-software", icon: Receipt },
+  { label: "Clients", href: "/interior-design-crm", icon: Users },
+  { label: "Site measurements", href: "/interior-site-measurement", icon: Ruler },
+  { label: "Team", href: "/interior-team-management", icon: Users },
+  { label: "AI quotation builder", href: "/ai-quotation-builder", icon: FileText },
+];
+const services = [
+  { label: "Website development", href: "/services/website-development" },
+  { label: "3D interior rendering", href: "/services/3d-interior-rendering" },
+  { label: "Working drawings", href: "/services/2d-interior-working-drawings" },
+  { label: "BOQ & cost estimation", href: "/services/interior-boq-cost-estimation" },
+  { label: "Walkthrough & 360", href: "/services/3d-walkthrough-360-visualization" },
+];
+const links = [
+  { label: "Pricing", href: "/#pricing" },
+  { label: "Guides", href: "/articles" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+export default function Header() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const header = useRef<HTMLElement>(null);
+  const active = (href: string) => pathname === href ? "page" as const : undefined;
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    if (!open) return;
+    const activeDialog = dialog.current;
+    activeDialog?.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => { if (desktop.matches) setOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      activeDialog?.close();
+      document.body.style.overflow = previousOverflow;
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const closeDropdowns = (event: Event) => {
+      if (event instanceof KeyboardEvent && event.key !== "Escape") return;
+      if (event.type === "pointerdown" && header.current?.contains(event.target as Node)) return;
+      header.current?.querySelectorAll("details[open]").forEach(item => item.removeAttribute("open"));
+    };
+    document.addEventListener("pointerdown", closeDropdowns);
+    document.addEventListener("keydown", closeDropdowns);
+    return () => { document.removeEventListener("pointerdown", closeDropdowns); document.removeEventListener("keydown", closeDropdowns); };
   }, []);
 
-  const internal = [
-    { label: "Articles", to: "/articles" },
-    { label: "About", to: "/about" },
-    { label: "Contact", to: "/contact" },
-  ] as const;
+  const close = () => {
+    setOpen(false);
+    header.current?.querySelectorAll("details[open]").forEach(item => item.removeAttribute("open"));
+  };
 
-  return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "border-b-2 border-foreground bg-background/95 backdrop-blur-md py-3"
-          : "border-b-2 border-transparent bg-background/80 py-5 backdrop-blur-sm"
-      }`}
-    >
-      <div className="container-custom grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 lg:grid-cols-[auto_1fr_auto] lg:gap-10">
-        <Link href="/" className="flex min-w-0 items-center">
-          <Image
-            src={intorzaLogo}
-            sizes="240px"
-            loading="eager"
-            alt="Intorza"
-            width={1080}
-            height={219}
-            className="h-9 w-auto object-contain md:h-10"
-          />
+  return <>
+    <header ref={header} className="site-header">
+      <div className="header-inner container-custom">
+        <Link href="/" className="header-brand" aria-label="Intorza home" onClick={close}>
+          <Image src="/intorza-logo.webp" alt="Intorza" width={1080} height={219} sizes="(max-width: 767px) 152px, 172px" loading="eager"/>
         </Link>
-
-        <nav className="hidden items-center gap-7 border-l-2 border-foreground pl-8 lg:flex">
-          {internal.map((link) => (
-            <Link
-              key={link.label}
-              href={link.to}
-              className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {link.label}
-            </Link>
-          ))}
+        <nav className="header-desktop-nav" aria-label="Main navigation">
+          <details className="header-dropdown" name="header-navigation"><summary>Product<ChevronDown size={14}/></summary><div className="header-dropdown-panel product-dropdown">{products.map(item => <Link key={item.href} href={item.href} aria-current={active(item.href)} onClick={close}><item.icon size={18}/><span>{item.label}</span></Link>)}</div></details>
+          <details className="header-dropdown" name="header-navigation"><summary>Services<ChevronDown size={14}/></summary><div className="header-dropdown-panel">{services.map(item => <Link key={item.href} href={item.href} aria-current={active(item.href)} onClick={close}>{item.label}</Link>)}</div></details>
+          {links.map(item => <Link key={item.href} href={item.href} aria-current={active(item.href)} onClick={close}>{item.label}</Link>)}
         </nav>
-
-        <div className="hidden items-center gap-3 lg:flex">
-          <a
-            href="https://app.intorza.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-foreground transition-colors hover:text-primary"
-          >
-            Login
-          </a>
-          <a
-            href="https://app.intorza.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-hard btn-hard-hover px-5 py-3"
-          >
-            Create Quotation <ArrowUpRight className="w-4 h-4" />
-          </a>
-        </div>
-
-        <button
-          className="grid h-10 w-10 place-items-center border-2 border-foreground bg-background text-foreground lg:hidden"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={isMobileMenuOpen}
-          aria-controls="mobile-navigation"
-        >
-          {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-        </button>
+        <div className="header-account"><a href="https://app.intorza.com" target="_blank" rel="noopener noreferrer" className="header-login">Log in</a><a href="https://app.intorza.com" target="_blank" rel="noopener noreferrer" className="header-start">Get started</a></div>
+        <button className="header-menu-button" onClick={() => setOpen(true)} aria-label="Open navigation" aria-expanded={open} aria-controls="mobile-navigation"><Menu size={22}/></button>
       </div>
-
-      {isMobileMenuOpen && (
-        <div className="absolute left-0 right-0 top-full z-50 border-y-2 border-foreground bg-background lg:hidden">
-          <nav id="mobile-navigation" className="container-custom py-6 flex flex-col gap-4">
-            {internal.map((link) => (
-              <Link
-                key={link.label}
-                href={link.to}
-                className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-foreground py-2 hover:text-primary"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <div className="flex flex-col gap-4 pt-4 border-t-2 border-foreground">
-              <a
-                href="https://app.intorza.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-hard-ghost w-full"
-              >
-                Login
-              </a>
-              <a
-                href="https://app.intorza.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-hard w-full"
-              >
-                Create Quotation
-              </a>
-            </div>
-          </nav>
-        </div>
-      )}
     </header>
-  );
-};
-
-export default Header;
+    <dialog ref={dialog} className="mobile-navigation-dialog" id="mobile-navigation" aria-labelledby="navigation-title" onCancel={() => setOpen(false)} onClose={() => setOpen(false)} onClick={event => { if (event.target === dialog.current) close(); }}>
+      <div className="mobile-navigation-content"><div className="mobile-navigation-heading"><h2 id="navigation-title">Explore Intorza</h2><button aria-label="Close navigation" onClick={close} autoFocus><X size={22}/></button></div>
+        <nav aria-label="Mobile navigation">
+          <div className="mobile-primary-links">{links.map(item => <Link key={item.href} href={item.href} aria-current={active(item.href)} onClick={close}>{item.label}</Link>)}</div>
+          <details open><summary>Product<ChevronDown size={16}/></summary><div className="mobile-product-links">{products.map(item => <Link key={item.href} href={item.href} aria-current={active(item.href)} onClick={close}><item.icon size={17}/>{item.label}</Link>)}</div></details>
+          <details><summary>Services<ChevronDown size={16}/></summary><div className="mobile-service-links">{services.map(item => <Link key={item.href} href={item.href} aria-current={active(item.href)} onClick={close}>{item.label}</Link>)}</div></details>
+          <Link href="/demo-videos" className="mobile-demo-link" onClick={close}>Watch product demos</Link>
+          <div className="mobile-account-links"><a href="https://app.intorza.com" target="_blank" rel="noopener noreferrer" className="btn-hard-ghost">Log in</a><a href="https://app.intorza.com" target="_blank" rel="noopener noreferrer" className="btn-hard">Get started</a></div>
+        </nav>
+      </div>
+    </dialog>
+  </>;
+}

@@ -1,3 +1,14 @@
+## December 4, 2026 implementation update
+
+- Homepage H1: **Interior Design CRM & Quotation Software**. Added original growth-focused supporting copy, aligned title/description and differentiated the CRM guide heading.
+- Updated the shared address to **575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara, Bengaluru, Karnataka 560043**. Footer, contact page, Maps query and Organization/ContactPage structured data use the same source. Added an office Place linked to the contact section, without invented coordinates or reviews.
+- Expanded the rendered SEO audit from 33 to all 118 public routes: unique titles/descriptions/headings, canonicals, structured data, sitemap, crawl links, contextual discoverability and HTML IDs. Fixed repeated SVG IDs in service visuals.
+- Reviewed 241 browser page/viewport combinations: all public routes at 320px and 1440px, plus five additional homepage widths; navigation, product images, calculator, video and contact controls passed.
+- Production build, TypeScript, lint, contact validation tests, site redirects/404 checks, security headers and credential scan passed. Generated reports accompany the implementation.
+- Google Business Profile and other external listings require their own address update; this repository change does not modify those accounts or guarantee search rankings.
+
+---
+
 # Intorza SEO audit â€” 18 October 2026
 
 The local Next.js production build passes the SEO checks for all **10 public pages**. The new quotation landing page is ready at `/interior-quotation`. The deployed domain still serves the older website; the local changes have not been published.
@@ -45,7 +56,7 @@ The visible business details are:
 
 - **Name:** Intorza
 - **Phone:** +91 9886579923; machine-readable `tel:+919886579923`
-- **Address:** Shop No 1, 1st Floor, 10/1, 10th Cross, LR Bande C L Ramaiah Layout, RT Nagar Post, Bengaluru, Karnataka 560032
+- **Address:** 575, 8th Main Rd, HBR Layout 5th Block, HRBR Layout, Nagavara, Bengaluru, Karnataka 560043
 - **Support email:** intorza.com@gmail.com
 
 The organization markup separates street address, locality, state, postcode and country. The Contact page references the same organization identity. Map links search the supplied address; no unverified coordinates, branch locations or Google place ID were added. An Organization is appropriate for the software business without asserting additional physical branches or retail classifications. See [Google's Organization documentation](https://developers.google.com/search/docs/appearance/structured-data/organization).
@@ -188,7 +199,7 @@ Validation: production build, lint, TypeScript, contact validation, HTTP/securit
 
 Content and links follow [Google's helpful-content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and [crawlable-link guidance](https://developers.google.com/search/docs/crawling-indexing/links-crawlable). Publication and recrawling are required before the new content can appear in search; indexing, traffic and rankings are not guaranteed.
 
-## Feature landing pages — 19 October 2026
+## Feature landing pages ï¿½ 19 October 2026
 
 Added dedicated, statically rendered pages for interior quotation management, interior project management, interior invoice software, CRM for interior designers, and team management for interior designers. These complement the dashboard and site measurement pages; quotation creation continues to use the existing interior quotation page.
 
@@ -196,7 +207,7 @@ All eight homepage showcase headings now link to their relevant guides. Feature 
 
 Production build, lint, TypeScript, contact validation, rendered-page/link/sitemap, SEO, security-header and secret checks passed across 18 public pages. These checks verify implementation; search indexing and ranking require deployment and subsequent search-engine crawling.
 
-## Mobile feature cards and feature-page SEO — 19 October 2026
+## Mobile feature cards and feature-page SEO ï¿½ 19 October 2026
 
 The seven detailed feature guides now display one full-width feature card per row below 768px, two at tablet width and four on desktop. Hero buttons and compact homepage summary cards retain their existing layout. Browser assertions now check the mobile stacking and usable card width explicitly.
 
@@ -204,7 +215,7 @@ Added WebPage structured data with the page's canonical URL, visible heading and
 
 Implementation follows Google's crawlable, descriptive link guidance: https://developers.google.com/search/docs/crawling-indexing/links-crawlable . Structured data is descriptive and does not guarantee a search appearance or rankings: https://developers.google.com/search/docs/appearance/structured-data/sd-policies . No FAQ rich-result eligibility is claimed for this commercial software site.
 
-## Pricing assurance and internal navigation — 19 October 2026
+## Pricing assurance and internal navigation ï¿½ 19 October 2026
 
 The shared pricing assurance text remains a single line on small mobile screens using responsive font sizing and tighter tracking, with the complete wording retained. Browser checks measure the actual text range to confirm one line and viewport fit on the ten main landing pages at 320, 375, 390, 768 and 1280px.
 
@@ -212,7 +223,7 @@ The footer separates Product tools from Manage Your Business guides. All quotati
 
 The SEO audit traverses the rendered link graph from the homepage, records navigation and contextual click depth, requires every public page to be reachable within two navigation clicks, and requires every product guide to be within two contextual clicks with incoming body links from at least two pages. It also verifies complete product-guide coverage in each footer, valid internal URLs/anchors, sitemap coverage and no orphan pages. The graph metrics are recorded per page in reports/seo-audit.json. These are local production checks, not claims about live indexing or rankings.
 
-## Original CRM and quotation article — 19 October 2026
+## Original CRM and quotation article ï¿½ 19 October 2026
 
 Added `/interior-design-crm-quotation-software` as an editorial guide with the requested H1, Interior Design CRM & Quotation Software. The supplied competitor text was reviewed for topic coverage only. The original Intorza article focuses on client context, clear quotation specifications, recorded proposal decisions, project handover, invoice/payment records, AI draft review and software evaluation. It does not repeat competitor testimonials, performance figures, customer names or claim their procurement, inventory and communication capabilities for Intorza.
 

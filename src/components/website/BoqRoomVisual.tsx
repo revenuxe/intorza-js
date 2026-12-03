@@ -11,8 +11,8 @@ const roomLayouts: Record<string, { zone: string; fills: string[]; blocks: [numb
 
 export default function BoqRoomVisual({ slug, name, focus }: { slug: string; name: string; focus: string }) {
   const layout = roomLayouts[slug];
-  return <figure className="overflow-hidden border-2 border-foreground bg-card shadow-[5px_5px_0_0_var(--foreground)]">
-    <div className="flex items-center justify-between border-b-2 border-foreground bg-muted p-4"><span className="font-display text-sm font-bold">{name.toUpperCase()} / SCOPE PLAN</span><span className="font-mono text-[9px] text-muted-foreground">ILLUSTRATIVE</span></div>
+  return <figure className="overflow-hidden border border-border bg-card rounded-2xl shadow-sm">
+    <div className="flex items-center justify-between border-b border-border bg-muted p-4"><span className="font-display text-sm font-bold">{name.toUpperCase()} / SCOPE PLAN</span><span className="font-sans text-[9px] text-muted-foreground">ILLUSTRATIVE</span></div>
     <div className="grid md:grid-cols-[1.15fr_.85fr]">
       <div className="bg-[#eee9df] p-4 sm:p-6">
         <svg viewBox="0 0 440 330" role="img" aria-label={`Illustrative ${name.toLowerCase()} scope plan showing ${focus.toLowerCase()}`} className="block w-full border border-[#263c58]/20 bg-[#faf8f3]">
@@ -29,9 +29,9 @@ export default function BoqRoomVisual({ slug, name, focus }: { slug: string; nam
         </svg>
       </div>
       <div className="flex flex-col justify-center bg-secondary p-5 text-secondary-foreground sm:p-6">
-        <p className="font-mono text-[9px] font-bold uppercase tracking-[.16em] text-primary">Room scope / review</p>
+        <p className="font-sans text-[9px] font-bold uppercase tracking-[.16em] text-primary">Room scope / review</p>
         <h2 className="mt-3 font-display text-xl font-bold leading-tight sm:text-2xl">{focus}</h2>
-        <div className="mt-5 space-y-3">{["Identify included items", "Confirm dimensions and units", "Review assumptions before pricing"].map((label, index) => <div key={label} className="flex items-center gap-3 border-t border-secondary-foreground/20 pt-3"><span className="font-mono text-[10px] font-bold text-primary">0{index + 1}</span><span className="text-xs leading-relaxed text-secondary-foreground/85">{label}</span></div>)}</div>
+        <div className="mt-5 space-y-3">{["Identify included items", "Confirm dimensions and units", "Review assumptions before pricing"].map((label, index) => <div key={label} className="flex items-center gap-3 border-t border-secondary-foreground/20 pt-3"><span className="font-sans text-[10px] font-bold text-primary">0{index + 1}</span><span className="text-xs leading-relaxed text-secondary-foreground/85">{label}</span></div>)}</div>
       </div>
     </div>
     <figcaption className="border-t border-border px-4 py-3 text-[10px] leading-relaxed text-muted-foreground">Illustrative room plan, not measured or to scale. Final item scope and quantities depend on the supplied drawings and agreed brief.</figcaption>

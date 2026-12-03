@@ -35,7 +35,7 @@ const reasons = [
   },
 ];
 
-export default function QuotationComparison() {
+export default function QuotationComparison({ embedded = false }: { embedded?: boolean }) {
   const [selectedId, setSelectedId] = useState(quotationCompetitors[0].id);
   const selected =
     quotationCompetitors.find((competitor) => competitor.id === selectedId) ??
@@ -43,9 +43,9 @@ export default function QuotationComparison() {
 
   return (
     <section
-      id="compare-quotation-tools"
+      id={embedded ? undefined : "compare-quotation-tools"}
       aria-labelledby="quotation-comparison-title"
-      className="section-padding scroll-mt-24 border-b-2 border-foreground"
+      className="section-padding scroll-mt-24 border-b border-border"
     >
       <div className="container-custom">
         <div className="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
@@ -80,7 +80,7 @@ export default function QuotationComparison() {
                 aria-pressed={selected.id === competitor.id}
                 aria-controls="quotation-comparison-panel"
                 onClick={() => setSelectedId(competitor.id)}
-                className={`min-h-11 border-2 px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${selected.id === competitor.id ? "border-foreground bg-foreground text-background" : "border-border bg-background text-foreground hover:border-foreground"}`}
+                className={`min-h-11 border px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${selected.id === competitor.id ? "border-border bg-foreground text-background" : "border-border bg-background text-foreground hover:border-border"}`}
               >
                 {competitor.name}
               </button>
@@ -88,8 +88,8 @@ export default function QuotationComparison() {
           </div>
         </fieldset>
 
-        <div id="quotation-comparison-panel" className="mt-6 border-2 border-foreground">
-          <div className="grid gap-6 border-b-2 border-foreground bg-muted/40 p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr]">
+        <div id="quotation-comparison-panel" className="mt-6 border border-border">
+          <div className="grid gap-6 border-b border-border bg-muted/40 p-6 sm:p-8 lg:grid-cols-[1fr_1.1fr]">
             <div aria-live="polite" aria-atomic="true">
               <h3 className="font-display text-2xl font-bold">Intorza vs {selected.name}</h3>
               <p className="mt-3 font-semibold text-primary">{selected.focus}</p>
@@ -107,7 +107,7 @@ export default function QuotationComparison() {
               plan.
             </caption>
             <thead>
-              <tr className="border-b-2 border-foreground">
+              <tr className="border-b border-border">
                 <th scope="col" className="hidden w-[22%] p-5 text-sm font-semibold md:table-cell">
                   Your workflow
                 </th>
@@ -210,7 +210,7 @@ export default function QuotationComparison() {
           </div>
         </details>
 
-        <div className="mt-16 max-w-3xl">
+        {!embedded && <><div className="mt-16 max-w-3xl">
           <h3 className="font-display text-3xl font-bold md:text-4xl">
             Why choose Intorza for your next quotation?
           </h3>
@@ -234,7 +234,7 @@ export default function QuotationComparison() {
             </article>
           ))}
         </div>
-        <div className="mt-10 grid items-center gap-7 border-2 border-foreground bg-foreground p-6 text-background sm:p-8 lg:grid-cols-[1fr_auto]">
+        <div className="mt-10 grid items-center gap-7 border border-border bg-foreground p-6 text-background sm:p-8 lg:grid-cols-[1fr_auto]">
           <div>
             <p className="font-display text-2xl font-bold">
               Try the workflow with your own project.
@@ -255,7 +255,7 @@ export default function QuotationComparison() {
           >
             Create my quotation
           </a>
-        </div>
+        </div></>}
       </div>
     </section>
   );

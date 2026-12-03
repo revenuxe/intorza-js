@@ -1,5 +1,6 @@
 import {
   SITE_ADDRESS,
+  SITE_MAP_URL,
   SITE_DESCRIPTION,
   SITE_EMAIL,
   SITE_LOGO,
@@ -33,6 +34,13 @@ export function organizationSchema() {
       url: "https://www.revenuxe.com",
     },
     address: { "@type": "PostalAddress", ...SITE_ADDRESS },
+    location: {
+      "@type": "Place",
+      "@id": `${SITE_URL}/contact#bengaluru-office`,
+      name: "Intorza Bengaluru office",
+      address: { "@type": "PostalAddress", ...SITE_ADDRESS },
+      hasMap: SITE_MAP_URL,
+    },
     contactPoint: [
       {
         "@type": "ContactPoint",
@@ -51,7 +59,8 @@ export function websiteSchema() {
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
-    name: "Intorza - Interior Design Project Management Software",
+    name: "Intorza",
+    alternateName: "Intorza Interior Design CRM & Quotation Software",
     description: SITE_DESCRIPTION,
     publisher: { "@id": `${SITE_URL}/#organization` },
     inLanguage: "en",
@@ -62,7 +71,7 @@ export function websiteSchema() {
 export const homepageFaqs = [
   {
     q: "What is Intorza?",
-    a: "Intorza is an all-in-one interior design project management software that helps designers and contractors create quotations, generate GST-ready invoices, manage clients, track projects, and collaborate with teams from one dashboard.",
+    a: "Intorza is interior design CRM and quotation software that helps designers and contractors create quotations, generate GST-ready invoices, manage clients, track projects, and collaborate with teams from one dashboard.",
   },
   {
     q: "Is Intorza free to use?",

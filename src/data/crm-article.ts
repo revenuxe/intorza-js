@@ -3,7 +3,7 @@
   title: "Interior Design CRM & Quotation Software: A Practical Guide | Intorza",
   description:
     "Connect client records, interior quotations, projects and payment tracking. A practical guide to choosing and using CRM and quotation software with Intorza.",
-  h1: "Interior Design CRM & Quotation Software",
+  h1: "Choosing CRM & Quotation Software for Your Interior Business",
 };
 export const crmArticleSections = [
   {

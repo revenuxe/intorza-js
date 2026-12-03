@@ -1,8 +1,8 @@
 import { breadcrumbSchema } from "@/lib/seo";
 import { createMetadata } from "@/lib/next-seo";
 import { SITE_URL, SITE_PHONE, SITE_PHONE_E164, SITE_ADDRESS, SITE_EMAIL } from "@/lib/site";
-const TITLE = "Contact Intorza | Product Support and Sales in Bengaluru";
-const DESCRIPTION = `Call Intorza on ${SITE_PHONE} for interior quotation software support. Find our RT Nagar, Bengaluru address or send a message to our team.`;
+const TITLE = "Contact Intorza | HBR Layout, Bengaluru";
+const DESCRIPTION = `Call Intorza on ${SITE_PHONE} for interior quotation software support. Find our HBR Layout, Nagavara, Bengaluru address or send a message to our team.`;
 export const metadata = createMetadata({
   title: TITLE,
   description: DESCRIPTION,

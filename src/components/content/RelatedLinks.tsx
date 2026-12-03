@@ -10,7 +10,7 @@ export default function RelatedLinks({
   links: Array<{ href: string; title: string; description: string }>;
 }) {
   return (
-    <section className="mt-12 border-t-2 border-foreground pt-8">
+    <section className="mt-12 border-t border-border pt-8">
       <h2 className="font-display text-2xl md:text-3xl font-bold mb-4">{title}</h2>
       <p className="text-muted-foreground mb-6">{intro}</p>
       <ul className="grid gap-5 md:grid-cols-3">

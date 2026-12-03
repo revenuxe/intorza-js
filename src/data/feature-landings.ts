@@ -43,8 +43,8 @@ export const dashboardLanding: FeatureLanding = {
   imageAlt:
     "Intorza interior business dashboard showing quotation counts, projects, clients and payment summaries",
   highlights: [
-    { value: "One view", label: "Business overview" },
-    { value: "Connected", label: "Project records" },
+    { value: "One view", label: "Overview" },
+    { value: "Connected", label: "Projects" },
   ],
   introTitle: "A clearer overview of your interior design business",
   intro: [
@@ -216,8 +216,8 @@ export const siteMeasurementLanding: FeatureLanding = {
   imageAlt:
     "Intorza site measurement project form with client name, site location and team member assignment",
   highlights: [
-    { value: "Site-ready", label: "Project context" },
-    { value: "Assigned", label: "Team responsibility" },
+    { value: "Site-ready", label: "Site visits" },
+    { value: "Assigned", label: "Ownership" },
   ],
   introTitle: "Organize the site visit before you price the interior work",
   intro: [

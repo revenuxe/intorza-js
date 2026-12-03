@@ -14,8 +14,8 @@ export const quotationManagementLanding: FeatureLanding = {
   imageAlt:
     "Intorza quotation detail showing client information, pending status, edit, PDF, accept and reject controls",
   highlights: [
-    { value: "Clear status", label: "Proposal decisions" },
-    { value: "PDF", label: "Reviewed quotations" },
+    { value: "Status", label: "Decisions" },
+    { value: "PDF", label: "Quotations" },
   ],
   introTitle: "Manage the proposal after you create it",
   intro: [
@@ -179,8 +179,8 @@ export const projectManagementLanding: FeatureLanding = {
   imageAlt:
     "Intorza converted project overview with quotation, invoice and measurement tabs plus collected and pending amounts",
   highlights: [
-    { value: "Connected", label: "Project documents" },
-    { value: "One record", label: "Client context" },
+    { value: "Connected", label: "Documents" },
+    { value: "One record", label: "Client info" },
   ],
   introTitle: "Keep accepted interior work connected to its supporting records",
   intro: [
@@ -340,8 +340,8 @@ export const invoicingLanding: FeatureLanding = {
   imageAlt:
     "Intorza interior invoice with Add Payment, Preview and PDF controls plus total, paid and remaining amounts",
   highlights: [
-    { value: "Part payments", label: "Recorded collections" },
-    { value: "PDF", label: "Reviewed invoices" },
+    { value: "Payments", label: "Collections" },
+    { value: "PDF", label: "Invoices" },
   ],
   introTitle: "Keep the invoice and its payment history in the same conversation",
   intro: [
@@ -499,8 +499,8 @@ export const clientManagementLanding: FeatureLanding = {
   imageAlt:
     "Intorza client overview showing a client, project count, total billed, paid amount and outstanding balance",
   highlights: [
-    { value: "Client view", label: "Project context" },
-    { value: "Clear totals", label: "Recorded billing" },
+    { value: "Clients", label: "Project info" },
+    { value: "Totals", label: "Billing" },
   ],
   introTitle: "A client management workflow built around interior projects",
   intro: [
@@ -664,8 +664,8 @@ export const teamManagementLanding: FeatureLanding = {
   imageAlt:
     "Intorza team management screen with member and team counts, clocked-in and attendance summaries, and Add Team and Add Member controls",
   highlights: [
-    { value: "Project teams", label: "Organized members" },
-    { value: "Assigned", label: "Clear responsibilities" },
+    { value: "Teams", label: "Members" },
+    { value: "Assigned", label: "Ownership" },
   ],
   introTitle: "Give interior project coordination a clearer starting point",
   intro: [

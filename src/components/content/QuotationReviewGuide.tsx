@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function QuotationReviewGuide() {
   return (
-    <section className="mb-14 border-t-2 border-foreground pt-9">
+    <section className="mb-14 border-t border-border pt-9">
       <h2 className="font-display text-2xl md:text-3xl font-bold mb-5">
         Check the quotation before you send it
       </h2>
