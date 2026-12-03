@@ -380,12 +380,10 @@ try {
   }
   for (const page of pages) {
     const footer = page.html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1] ?? "";
-    for (const path of featurePaths.filter(
-      (path) => path !== "/interior-design-crm-quotation-software",
-    ))
+    for (const path of ["/interior-quotation", "/ai-quotation-builder", "/#pricing", "/demo-videos", "/about", "/articles", "/contact", "/privacy", "/terms", "/cookies", "/refund"])
       assert.ok(
         footer.includes('href="' + path + '"'),
-        page.path + ": footer includes product guide " + path,
+        page.path + ": compact footer includes essential destination " + path,
       );
     assert.ok(
       !footer.includes('href="/articles/'),
