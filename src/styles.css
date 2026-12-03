@@ -1411,3 +1411,43 @@ body:has(.site-header) main > .container-custom.max-w-4xl h2 { padding-top: 1.25
  .footer-bottom nav { gap: 0 20px; }
  .footer-bottom p { padding: 6px 0; }
 }
+
+.service-outcomes { background: #faf0e9; }
+.service-outcomes-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 88px); }
+.service-outcomes-copy h2 { max-width: 16ch; }
+.service-outcomes-copy > p { color: var(--muted-foreground); line-height: 1.8; margin: 20px 0; max-width: 46ch; }
+.service-outcomes-copy .service-inline-cta { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; }
+.service-review-board { padding: clamp(20px, 3vw, 36px); border: 1px solid #e9d9ce; border-radius: 24px; background: #fffdfa; box-shadow: 0 16px 48px #7e4e2810; }
+.service-review-heading { display: flex; align-items: center; gap: 14px; }
+.service-review-heading > span { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; background: #fae7da; color: var(--primary); }
+.service-review-heading strong { font-size: 16px; }
+.service-review-heading p { margin-top: 4px; color: var(--muted-foreground); font-size: 12px; }
+.service-review-board ol { padding: 0; margin: 24px 0 0; list-style: none; }
+.service-review-board li { display: grid; grid-template-columns: 24px 1fr 17px; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding: 18px 0; }
+.service-review-number { font-size: 12px; color: var(--muted-foreground); }
+.service-review-board li p { font-size: 14px; line-height: 1.7; }
+.service-review-board li > svg { color: var(--primary); }
+.service-review-note { display: flex; align-items: center; gap: 10px; background: #f6eee7; border-radius: 10px; padding: 12px; font-size: 12px; line-height: 1.6; }
+.service-review-note svg { flex-shrink: 0; color: var(--primary); }
+.service-journey-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; list-style: none; margin: 36px 0 0; padding: 0; }
+.service-step-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddcec3; padding-bottom: 20px; margin-bottom: 20px; }
+.service-step-top > span:first-child { font-family: var(--font-display); font-size: 38px; line-height: 1; color: var(--primary); }
+.service-step-dot { width: 8px; height: 8px; border-radius: 50%; background: #e6c9b7; }
+.service-journey-grid h3 { font-size: 18px; line-height: 1.4; }
+.service-journey-grid p { margin-top: 10px; font-size: 14px; line-height: 1.8; color: var(--muted-foreground); }
+.service-brief-banner { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 40px; padding: 28px 32px; border: 1px solid var(--border); border-radius: 20px; background: #fffdfa; }
+.service-brief-banner h3 { font-size: 22px; line-height: 1.4; }
+.service-brief-banner p { margin-top: 6px; color: var(--muted-foreground); font-size: 14px; line-height: 1.7; }
+.service-brief-banner .btn-hard { display: inline-flex; align-items: center; justify-content: center; gap: 12px; flex-shrink: 0; }
+@media (max-width: 767px) {
+ .service-outcomes-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+ .service-review-board { border-radius: 18px; }
+ .service-review-heading strong { font-size: 14px; }
+ .service-journey-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; margin-top: 24px; }
+ .service-step-top { padding-bottom: 14px; margin-bottom: 14px; }
+ .service-step-top > span:first-child { font-size: 30px; }
+ .service-journey-grid h3 { font-size: 16px; }
+ .service-journey-grid p { font-size: 13px; }
+ .service-brief-banner { flex-direction: column; align-items: stretch; padding: 22px; gap: 18px; margin-top: 28px; }
+ .service-brief-banner .btn-hard { width: 100%; }
+}

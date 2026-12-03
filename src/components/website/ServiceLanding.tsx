@@ -9,6 +9,7 @@ import BoqPreview from "./BoqPreview";
 import ServicePresentationVisual from "./ServicePresentationVisual";
 import ServiceExplainer from "./ServiceExplainer";
 import BriefFiles from "./BriefFiles";
+import ServiceJourney from "./ServiceJourney";
 import OfferingVisual from "./OfferingVisual";
 import { serviceLandings, type ServiceKind, type ServiceLandingData, type ServiceLink } from "@/data/service-landings";
 import { SITE_PHONE_E164 } from "@/lib/site";
@@ -48,6 +49,7 @@ export default function ServiceLanding({ kind, faqs }: { kind: ServiceKind; faqs
       <Offerings kind={kind} items={page.offerings.slice(0, 6)}/>
       {page.offerings.length > 6 && <details className="service-more-options"><summary>Explore all {page.offerings.length} services<ChevronDown size={18}/></summary><Offerings kind={kind} items={page.offerings.slice(6)}/></details>}
     </div></section>
+    <ServiceJourney kind={kind}/>
     <section className="service-section service-start"><div className="container-custom service-start-grid"><div><h2>A useful brief.<br/><span>A stronger starting point.</span></h2><p>Send what you have. We'll review the available information and confirm what your project needs.</p><Link href={contact} className="btn-hard">{page.action}</Link></div><div className="service-inputs-card"><BriefFiles kind={kind}/><details><summary>Your project checklist<ChevronDown size={17}/></summary><ul>{page.inputs.map(input => <li key={input}><Check size={18}/>{input}</li>)}</ul></details><details><summary>Scope & project notes<ChevronDown size={17}/></summary><p>{page.note}</p></details></div></div></section>
     {page.collections.length > 0 && <section className="service-section service-related"><div className="container-custom"><h2>Find your starting point.</h2><div className="service-collections">{page.collections.map(collection => <details key={collection.title}><summary>{collection.title}<ChevronDown size={18}/></summary><nav aria-label={collection.title}>{collection.links.map(link => <Link key={link.href} href={link.href}>{link.title}</Link>)}</nav></details>)}</div></div></section>}
     <section className="service-section service-faq-section"><div className="container-custom"><div className="service-faq-layout"><div><h2>A few things<br/><span>you might ask.</span></h2><p>Need to discuss a specific requirement?</p><Link href={contact} className="service-inline-cta">Talk to Intorza</Link></div><ServiceFAQ faqs={faqs ?? page.faqs}/></div></div></section>
