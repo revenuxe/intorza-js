@@ -1812,7 +1812,7 @@ body:has(.site-header) .service-page main .service-unified-heading>.service-titl
 
 /* Four concise benefits keep every service hero visually balanced. */
 .service-page .service-hero-benefits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px; margin-top:24px; padding:0; list-style:none; }
-.service-page .service-hero-benefits li { display:flex; align-items:flex-start; gap:9px; min-width:0; font-size:13px; line-height:1.6; color:#617080; }
+.service-page .service-hero-benefits li { display:flex; align-items:flex-start; gap:9px; min-width:0; font-size:13px; line-height:1.6; color:#617080; white-space:nowrap; }
 .service-page .service-hero-benefits svg { flex-shrink:0; margin-top:3px; color:#b84e2b; }
 @media(max-width:360px) {
  .service-page .service-hero-benefits { gap:12px; }
