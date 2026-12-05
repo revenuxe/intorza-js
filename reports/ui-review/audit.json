@@ -26,23 +26,13 @@
       "status": "passed"
     },
     {
-      "route": "/articles",
-      "width": 320,
-      "status": "passed"
-    },
-    {
       "route": "/ai-quotation-builder",
       "width": 1440,
       "status": "passed"
     },
     {
-      "route": "/articles/2bhk-interior-quotation",
+      "route": "/articles",
       "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/articles/2bhk-interior-quotation",
-      "width": 1440,
       "status": "passed"
     },
     {
@@ -51,18 +41,28 @@
       "status": "passed"
     },
     {
+      "route": "/articles/2bhk-interior-quotation",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/2bhk-interior-quotation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/3bhk-interior-quotation",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
       "route": "/articles/3bhk-interior-quotation",
       "width": 320,
       "status": "passed"
     },
     {
-      "route": "/articles/3bhk-interior-quotation",
-      "width": 1440,
-      "status": "passed"
-    },
-    {
       "route": "/articles/interior-design-quotation-template",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "route": "/articles/interior-design-quotation-template",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -112,16 +112,16 @@
     },
     {
       "route": "/articles/interior-quotation-software",
-      "width": 1440,
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/articles/interior-work-quotation-format",
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/articles/interior-quotation-software",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/articles/interior-work-quotation-format",
       "width": 1440,
       "status": "passed"
     },
@@ -132,7 +132,7 @@
     },
     {
       "route": "/articles/interior-work-quotation-format",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -142,12 +142,12 @@
     },
     {
       "route": "/articles/wardrobe-quotation-format",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
       "route": "/articles/wardrobe-quotation-format",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
@@ -167,12 +167,12 @@
     },
     {
       "route": "/cookies",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/cookies",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -182,17 +182,22 @@
     },
     {
       "route": "/demo-videos",
-      "width": 1440,
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/interior-cost-calculator",
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/demo-videos",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
-      "route": "/interior-cost-calculator",
-      "width": 1440,
+      "route": "/interior-design-crm",
+      "width": 320,
       "status": "passed"
     },
     {
@@ -202,12 +207,7 @@
     },
     {
       "route": "/interior-cost-calculator",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/interior-design-crm",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -251,22 +251,17 @@
       "status": "passed"
     },
     {
-      "route": "/interior-quotation",
-      "width": 320,
-      "status": "passed"
-    },
-    {
       "route": "/interior-quotation-format",
       "width": 320,
       "status": "passed"
     },
     {
       "route": "/interior-quotation",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
-      "route": "/interior-quotation-format",
+      "route": "/interior-quotation",
       "width": 1440,
       "status": "passed"
     },
@@ -276,22 +271,22 @@
       "status": "passed"
     },
     {
+      "route": "/interior-quotation-format",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
       "route": "/interior-quotation-management",
       "width": 1440,
       "status": "passed"
     },
     {
       "route": "/interior-site-measurement",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/interior-site-measurement",
       "width": 1440,
       "status": "passed"
     },
     {
-      "route": "/interior-team-management",
+      "route": "/interior-site-measurement",
       "width": 320,
       "status": "passed"
     },
@@ -306,7 +301,7 @@
       "status": "passed"
     },
     {
-      "route": "/refund",
+      "route": "/interior-team-management",
       "width": 320,
       "status": "passed"
     },
@@ -317,6 +312,36 @@
     },
     {
       "route": "/refund",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/refund",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/electrical-layout-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings",
       "width": 1440,
       "status": "passed"
     },
@@ -326,33 +351,23 @@
       "status": "passed"
     },
     {
-      "route": "/services/2d-interior-working-drawings",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/2d-interior-working-drawings",
-      "width": 1440,
-      "status": "passed"
-    },
-    {
-      "route": "/services/2d-interior-working-drawings/false-ceiling-rcp-drawings",
-      "width": 1440,
-      "status": "passed"
-    },
-    {
       "route": "/services/2d-interior-working-drawings/false-ceiling-rcp-drawings",
       "width": 320,
       "status": "passed"
     },
     {
-      "route": "/services/2d-interior-working-drawings/electrical-layout-drawings",
+      "route": "/services/2d-interior-working-drawings/false-ceiling-rcp-drawings",
       "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/2d-interior-working-drawings/flooring-layout-drawings",
       "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/furniture-layout-plans",
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -363,25 +378,20 @@
     {
       "route": "/services/2d-interior-working-drawings/furniture-layout-plans",
       "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/2d-interior-working-drawings/furniture-layout-plans",
-      "width": 1440,
-      "status": "passed"
-    },
-    {
-      "route": "/services/2d-interior-working-drawings/furniture-working-drawings",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/2d-interior-working-drawings/furniture-working-drawings",
-      "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/2d-interior-working-drawings/interior-elevation-drawings",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/furniture-working-drawings",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/2d-interior-working-drawings/furniture-working-drawings",
       "width": 320,
       "status": "passed"
     },
@@ -432,12 +442,12 @@
     },
     {
       "route": "/services/2d-interior-working-drawings/modular-kitchen-drawings",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/2d-interior-working-drawings/modular-kitchen-drawings",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -471,28 +481,28 @@
       "status": "passed"
     },
     {
-      "route": "/services/3d-interior-rendering/architects",
-      "width": 320,
-      "status": "passed"
-    },
-    {
       "route": "/services/3d-interior-rendering",
       "width": 320,
       "status": "passed"
     },
     {
-      "route": "/services/3d-interior-rendering",
-      "width": 1440,
-      "status": "passed"
-    },
-    {
       "route": "/services/3d-interior-rendering/architects",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/3d-interior-rendering/architecture-firms",
       "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/architects",
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -511,6 +521,11 @@
       "status": "passed"
     },
     {
+      "route": "/services/3d-interior-rendering/color-furniture-visualization-brief",
+      "width": 320,
+      "status": "passed"
+    },
+    {
       "route": "/services/3d-interior-rendering/cad-drawings-sketches-to-3d",
       "width": 320,
       "status": "passed"
@@ -521,37 +536,32 @@
       "status": "passed"
     },
     {
+      "route": "/services/3d-interior-rendering/design-concept-visualization",
+      "width": 320,
+      "status": "passed"
+    },
+    {
       "route": "/services/3d-interior-rendering/color-furniture-visualization-brief",
       "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/3d-interior-rendering/design-concept-visualization",
+      "width": 1440,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-interior-rendering/dining-area-visualization",
       "width": 320,
       "status": "passed"
     },
     {
-      "route": "/services/3d-interior-rendering/color-furniture-visualization-brief",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/3d-interior-rendering/design-concept-visualization",
+      "route": "/services/3d-interior-rendering/dining-area-visualization",
       "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/3d-interior-rendering/floor-plan-to-3d-rendering",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/3d-interior-rendering/dining-area-visualization",
-      "width": 1440,
-      "status": "passed"
-    },
-    {
-      "route": "/services/3d-interior-rendering/dining-area-visualization",
       "width": 320,
       "status": "passed"
     },
@@ -632,12 +642,12 @@
     },
     {
       "route": "/services/3d-interior-rendering/interior-rendering-project-brief",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/3d-interior-rendering/interior-rendering-project-brief",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
@@ -661,7 +671,7 @@
       "status": "passed"
     },
     {
-      "route": "/services/3d-interior-rendering/master-bedroom-rendering",
+      "route": "/services/3d-interior-rendering/living-room-rendering",
       "width": 320,
       "status": "passed"
     },
@@ -671,7 +681,7 @@
       "status": "passed"
     },
     {
-      "route": "/services/3d-interior-rendering/living-room-rendering",
+      "route": "/services/3d-interior-rendering/master-bedroom-rendering",
       "width": 320,
       "status": "passed"
     },
@@ -682,12 +692,12 @@
     },
     {
       "route": "/services/3d-interior-rendering/material-finish-rendering-brief",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/3d-interior-rendering/material-finish-rendering-brief",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -702,12 +712,12 @@
     },
     {
       "route": "/services/3d-interior-rendering/photorealistic-interior-rendering",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/3d-interior-rendering/photorealistic-interior-rendering",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
@@ -722,12 +732,12 @@
     },
     {
       "route": "/services/3d-interior-rendering/site-photos-for-interior-rendering",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/3d-interior-rendering/site-photos-for-interior-rendering",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -742,12 +752,12 @@
     },
     {
       "route": "/services/3d-walkthrough-360-visualization/360-interior-visualization",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/3d-walkthrough-360-visualization/360-interior-visualization",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -763,16 +773,16 @@
     {
       "route": "/services/3d-walkthrough-360-visualization/camera-path-visualization",
       "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/3d-walkthrough-360-visualization/camera-path-visualization",
+      "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/3d-walkthrough-360-visualization/commercial-interior-walkthrough",
       "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/3d-walkthrough-360-visualization/camera-path-visualization",
-      "width": 1440,
       "status": "passed"
     },
     {
@@ -812,12 +822,12 @@
     },
     {
       "route": "/services/3d-walkthrough-360-visualization/room-to-room-walkthrough",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/3d-walkthrough-360-visualization/room-to-room-walkthrough",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
@@ -852,12 +862,12 @@
     },
     {
       "route": "/services/3d-walkthrough-360-visualization/spaces/full-home-walkthrough",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/3d-walkthrough-360-visualization/spaces/full-home-walkthrough",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -972,16 +982,16 @@
     },
     {
       "route": "/services/interior-boq-cost-estimation/quantity-takeoff",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/interior-boq-cost-estimation/quantity-takeoff",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
-      "route": "/services/interior-boq-cost-estimation/room-wise-boq",
+      "route": "/services/interior-boq-cost-estimation/quotation-preparation",
       "width": 320,
       "status": "passed"
     },
@@ -991,7 +1001,7 @@
       "status": "passed"
     },
     {
-      "route": "/services/interior-boq-cost-estimation/quotation-preparation",
+      "route": "/services/interior-boq-cost-estimation/room-wise-boq",
       "width": 320,
       "status": "passed"
     },
@@ -1002,12 +1012,12 @@
     },
     {
       "route": "/services/interior-boq-cost-estimation/rooms/bedroom-boq",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/interior-boq-cost-estimation/rooms/bedroom-boq",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -1042,12 +1052,12 @@
     },
     {
       "route": "/services/interior-boq-cost-estimation/rooms/kitchen-boq",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/interior-boq-cost-estimation/rooms/kitchen-boq",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
@@ -1072,26 +1082,21 @@
     },
     {
       "route": "/services/interior-boq-cost-estimation/rooms/utility-other-spaces-boq",
-      "width": 1440,
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/interior-boq-cost-estimation/rooms/utility-other-spaces-boq",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/website-development/architects",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/website-development/architects",
       "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/website-development",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/architects",
       "width": 320,
       "status": "passed"
     },
@@ -1103,6 +1108,11 @@
     {
       "route": "/services/website-development/design-studios",
       "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/architects",
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -1122,17 +1132,17 @@
     },
     {
       "route": "/services/website-development/guides/interior-design-project-pages",
-      "width": 1440,
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/guides/interior-design-service-pages",
+      "width": 320,
       "status": "passed"
     },
     {
       "route": "/services/website-development/guides/interior-design-project-pages",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/website-development/guides/interior-design-service-pages",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
@@ -1152,27 +1162,27 @@
     },
     {
       "route": "/services/website-development/interior-contractors",
-      "width": 320,
+      "width": 1440,
       "status": "passed"
     },
     {
       "route": "/services/website-development/interior-contractors",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/interior-designers",
+      "width": 320,
+      "status": "passed"
+    },
+    {
+      "route": "/services/website-development/interior-designers",
       "width": 1440,
       "status": "passed"
     },
     {
       "route": "/terms",
       "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/website-development/interior-designers",
-      "width": 320,
-      "status": "passed"
-    },
-    {
-      "route": "/services/website-development/interior-designers",
-      "width": 1440,
       "status": "passed"
     },
     {
@@ -1197,12 +1207,12 @@
     },
     {
       "route": "/",
-      "width": 1024,
+      "width": 768,
       "status": "passed"
     },
     {
       "route": "/",
-      "width": 768,
+      "width": 1024,
       "status": "passed"
     }
   ],
@@ -1213,7 +1223,8 @@
     "Workflow explorer switches screens and supports keyboard navigation",
     "Calculator totals and accessible selection states",
     "AI demo retains silent inline playback",
-    "Contact form controls accept valid input without submitting an enquiry"
+    "Contact form controls accept valid input without submitting an enquiry",
+    "Service CTA opens the local enquiry form, prefills its subject and focuses the first field"
   ],
   "failures": [],
   "runtimeErrors": []

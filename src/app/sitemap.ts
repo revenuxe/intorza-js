@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about",
     "/demo-videos",
     "/contact",
+    "/services",
     "/services/3d-interior-rendering",
     "/services/2d-interior-working-drawings",
     "/services/interior-boq-cost-estimation",

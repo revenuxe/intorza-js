@@ -17,6 +17,7 @@ const products = [
   { label: "AI quotation builder", href: "/ai-quotation-builder", icon: FileText },
 ];
 const services = [
+  { label: "All interior project services", href: "/services" },
   { label: "Website development", href: "/services/website-development" },
   { label: "3D interior rendering", href: "/services/3d-interior-rendering" },
   { label: "Working drawings", href: "/services/2d-interior-working-drawings" },

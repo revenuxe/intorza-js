@@ -1,92 +1,155 @@
 "use client";
-import { useActionState, useEffect, useRef } from "react";
+
+import Link from "next/link";
+import { useActionState, useEffect, useId, useRef, useState } from "react";
+import { ArrowUpRight, Check, CheckCircle2, MessageSquare, Sparkles } from "lucide-react";
 import { submitContact } from "@/app/contact/actions";
 import { SubmitButton } from "@/components/admin/SubmitButton";
 
+const interests = [
+  "3D rendering",
+  "Working drawings",
+  "BOQ & estimation",
+  "Walkthrough & 360",
+  "Website development",
+  "Software & support",
+];
+function interestFor(subject: string) {
+  const text = subject.toLowerCase();
+  if (/website|portfolio/.test(text)) return interests[4];
+  if (/walkthrough|360|animation/.test(text)) return interests[3];
+  if (/boq|estimat|quantity/.test(text)) return interests[2];
+  if (/drawing|elevation|layout plan/.test(text)) return interests[1];
+  if (/render|visualization/.test(text)) return interests[0];
+  return interests[5];
+}
+
 export default function ContactForm({ initialSubject = "" }: { initialSubject?: string }) {
   const [state, action] = useActionState(submitContact, { success: false, message: "" });
-  const successMessageRef = useRef<HTMLParagraphElement>(null);
-  const field = "mt-2 block w-full rounded-xl border border-border bg-white px-4 py-3 text-base transition-colors hover:border-primary/40 focus:border-primary";
+  const [choice, setChoice] = useState<{ base: string; value: string } | null>(null);
+  const subject =
+    choice?.base === initialSubject ? choice.value : initialSubject || "General enquiry";
+  const activeInterest = interestFor(subject);
+  const messageRef = useRef<HTMLDivElement>(null);
+  const id = useId();
 
   useEffect(() => {
-    if (!state.success) return;
-    successMessageRef.current?.scrollIntoView({
+    if (!state.message) return;
+    messageRef.current?.focus({ preventScroll: true });
+    messageRef.current?.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start",
+      block: "center",
     });
-  }, [state.success]);
+  }, [state.message]);
 
   return (
-    <div className="min-w-0">
-      <h2 className="font-display text-2xl font-bold mb-3">Tell us what you’re planning</h2>
-      <p className="text-muted-foreground mb-7">
-        Share a little context and your message will go straight to the Intorza enquiry inbox.
-      </p>
+    <div className="enquiry-studio-form">
+      <div className="enquiry-form-heading">
+        <span className="enquiry-form-symbol">
+          <MessageSquare size={21} />
+        </span>
+        <div>
+          <h2>What are you working on?</h2>
+          <p>A few details to start a useful conversation.</p>
+        </div>
+      </div>
       {state.message && (
-        <p
-          ref={state.success ? successMessageRef : undefined}
+        <div
+          ref={messageRef}
+          tabIndex={-1}
           role={state.success ? "status" : "alert"}
-          className={`scroll-mt-28 p-4 mb-6 border ${state.success ? "border-green-700 text-green-700" : "border-destructive text-destructive"}`}
+          className={`enquiry-feedback ${state.success ? "enquiry-success" : "enquiry-error"}`}
         >
-          {state.message}
-        </p>
+          {state.success && <CheckCircle2 size={30} />}
+          <div>
+            {state.success && <h3>You’re on our list to follow up.</h3>}
+            <p>{state.message}</p>
+          </div>
+        </div>
       )}
       {!state.success && (
-        <form action={action} className="space-y-5">
-          <div className="grid sm:grid-cols-2 gap-5">
-            <label className="font-medium">
-              Name
+        <form action={action}>
+          <div className="enquiry-field-grid">
+            <label className="enquiry-field">
+              <span>
+                Your name <span aria-hidden="true">*</span>
+              </span>
               <input
                 name="name"
                 required
                 minLength={2}
                 maxLength={120}
                 autoComplete="name"
-                className={field}
+                placeholder="How should we address you?"
               />
             </label>
-            <label className="font-medium">
-              Email <span className="font-normal text-muted-foreground">(optional)</span>
+            <label className="enquiry-field">
+              <span>
+                Mobile number <span aria-hidden="true">*</span>
+              </span>
               <input
-                name="email"
-                type="email"
-                maxLength={254}
-                autoComplete="email"
-                className={field}
+                name="phone"
+                type="tel"
+                required
+                minLength={7}
+                maxLength={32}
+                autoComplete="tel"
+                inputMode="tel"
+                placeholder="+91 98765 43210"
+                aria-describedby={`${id}-phone-hint`}
               />
+              <small id={`${id}-phone-hint`}>Include your country code.</small>
             </label>
           </div>
-          <label className="block font-medium">
-            Mobile number
-            <input
-              name="phone"
-              type="tel"
-              required
-              minLength={7}
-              maxLength={32}
-              autoComplete="tel"
-              inputMode="tel"
-              placeholder="+1 555 123 4567"
-              aria-describedby="contact-phone-hint"
-              className={field}
-            />
-            <span id="contact-phone-hint" className="mt-1 block text-xs font-normal text-muted-foreground">
-              Include your country code, for example +1 or +91.
+          <label className="enquiry-field">
+            <span>
+              Email address <em>Optional</em>
             </span>
+            <input
+              name="email"
+              type="email"
+              maxLength={254}
+              autoComplete="email"
+              placeholder="you@yourstudio.com"
+            />
           </label>
-          <label className="block font-medium">
-            Subject
-            <input name="subject" required minLength={3} maxLength={200} defaultValue={initialSubject} className={field} />
-          </label>
-          <label className="block font-medium">
-            Message <span className="font-normal text-muted-foreground">(optional)</span>
+          <fieldset className="enquiry-interests">
+            <legend>What can we help with?</legend>
+            <div>
+              {interests.map((interest) => (
+                <label key={interest} className={activeInterest === interest ? "is-selected" : ""}>
+                  <input
+                    type="radio"
+                    name="interest"
+                    value={interest}
+                    checked={activeInterest === interest}
+                    onChange={() => setChoice({ base: initialSubject, value: interest })}
+                  />
+                  <span>{interest}</span>
+                  {activeInterest === interest && <Check size={13} />}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <div className="enquiry-context">
+            <Sparkles size={15} />
+            <span>
+              Enquiring about <strong>{subject}</strong>
+            </span>
+          </div>
+          <input name="subject" type="hidden" value={subject} />
+          <label className="enquiry-field">
+            <span>
+              A little about your project <em>Optional</em>
+            </span>
             <textarea
               name="message"
               minLength={10}
               maxLength={5000}
-              rows={5}
-              className={field}
+              rows={3}
+              placeholder="Your project type, location, what you need and any timing in mind…"
             />
+            <small>A short overview is enough. We can discuss the details together.</small>
           </label>
           <div className="hidden" aria-hidden="true">
             <label>
@@ -94,9 +157,15 @@ export default function ContactForm({ initialSubject = "" }: { initialSubject?: 
               <input name="website" tabIndex={-1} autoComplete="off" />
             </label>
           </div>
-          <SubmitButton pending="Sending…" className="btn-hard">
-            Send message
-          </SubmitButton>
+          <div className="enquiry-submit-row">
+            <p>
+              Your details will be used to respond to this enquiry.{" "}
+              <Link href="/privacy">Privacy policy</Link>
+            </p>
+            <SubmitButton pending="Sending your enquiry…" className="btn-hard">
+              Let’s discuss your project <ArrowUpRight size={18} />
+            </SubmitButton>
+          </div>
         </form>
       )}
     </div>

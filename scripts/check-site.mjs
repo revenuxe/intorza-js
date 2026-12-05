@@ -27,6 +27,7 @@ const pages = [
   "/about",
   "/demo-videos",
   "/contact",
+  "/services",
   "/interior-design-dashboard",
   "/interior-site-measurement",
   "/interior-quotation-management",

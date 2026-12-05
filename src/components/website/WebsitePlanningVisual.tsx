@@ -5,8 +5,8 @@ function DesignerEditorial() {
   return (
     <div className="overflow-hidden border border-border bg-[#eee9df] rounded-2xl shadow-sm">
       <div className="flex items-center justify-between border-b border-[#23354d]/20 px-4 py-3"><span className="font-display text-xs font-bold tracking-[0.16em] text-[#23354d]">STUDIO / SELECTED WORK</span><span className="font-sans text-[8px] uppercase tracking-widest text-[#23354d]/65">Portfolio concept</span></div>
-      <div className="grid min-h-[350px] grid-cols-[1.1fr_.9fr]">
-        <div className="relative overflow-hidden bg-[#bdad96]">
+      <div className="grid min-h-[350px] sm:grid-cols-[1.1fr_.9fr]">
+        <div className="relative min-h-[220px] overflow-hidden bg-[#bdad96]">
           <svg viewBox="0 0 420 520" className="absolute inset-0 h-full w-full" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
             <defs><linearGradient id="roomWall" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#e7dcc9"/><stop offset="1" stopColor="#b9a990"/></linearGradient><linearGradient id="roomFloor" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#a49783"/><stop offset="1" stopColor="#6f6c61"/></linearGradient></defs>
             <path fill="url(#roomWall)" d="M0 0h420v520H0z"/><path fill="#748174" d="M42 55h154v248H42z"/><path stroke="#f2eadc" strokeWidth="13" d="M119 55v248M42 179h154"/><path fill="#d6c6ad" d="M0 344 420 272v248H0z"/><path fill="url(#roomFloor)" d="M0 407 420 310v210H0z"/><path fill="#656257" d="M206 309h151v125H206z"/><path fill="#857d70" d="M190 355h184v104H190z"/><path fill="#dfd4c3" d="M234 302h66v62h-66z"/><path fill="#a05b43" d="M46 346h60v68H46z"/><path fill="#73806e" d="M340 260c10-53 28-82 50-101-2 39-20 76-50 101Zm-3 15c-25-41-28-75-16-101 20 35 28 66 16 101Z"/><path fill="#887b69" d="M337 273h48l-7 53h-35z"/>
